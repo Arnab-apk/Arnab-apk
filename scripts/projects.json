@@ -1,0 +1,42 @@
+[
+  {
+    "id": "uma",
+    "name": "Uma",
+    "repo": "Hopping_Guide",
+    "stack": ["Flutter", "Dart", "Firebase"],
+    "color": "#46bdfa",
+    "description": "I built the map and route planner for visiting Durga Puja pandals across Kolkata. The routing engine uses exact Held–Karp optimisation for up to 12 stops and a nearest-neighbour / 2-opt heuristic for larger itineraries."
+  },
+  {
+    "id": "market-events",
+    "name": "Market Events",
+    "repo": "Market_Events",
+    "stack": ["Python", "FastAPI", "Next.js"],
+    "color": "#4a91cd",
+    "description": "For my final-year project, I worked on an API and dashboard for point-in-time research on Indian stocks. The project combines source-linked news, market data, multi-agent screening and historical evaluation."
+  },
+  {
+    "id": "shenron",
+    "name": "Shenron",
+    "repo": "shenron",
+    "stack": ["React", "TypeScript"],
+    "color": "#63dbff",
+    "description": "I worked on the controls for choosing an AI provider and model inside our shared code editor."
+  },
+  {
+    "id": "roomi",
+    "name": "Roomi",
+    "repo": "Roomi",
+    "stack": ["Next.js", "TypeScript", "Socket.IO"],
+    "color": "#4788cb",
+    "description": "I added Listen Along so guests can play the host’s YouTube track in sync on their own devices."
+  },
+  {
+    "id": "model-studyplace",
+    "name": "Model StudyPlace",
+    "repo": "Model-StudyPlace",
+    "stack": ["JavaScript", "<model-viewer>", "Gemini API"],
+    "color": "#f1e05a",
+    "description": "I built a 3D viewer and a chat panel for exploring models like a jet engine and a DNA double helix."
+  }
+]

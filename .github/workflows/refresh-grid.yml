@@ -1,0 +1,40 @@
+name: Refresh profile grid
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 1 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-grid
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'Arnab-apk/Arnab-apk' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check for manual edits before rebuilding
+        run: |
+          node --test scripts/grid.test.mjs
+          node scripts/build.mjs --check
+      - name: Read GitHub public data and verify generated files
+        run: |
+          node scripts/build.mjs --refresh
+          node scripts/build.mjs --check
+      - name: Commit only the dated snapshot, charts and accessible text
+        run: |
+          git add README.md scripts/snapshot.json assets/grid/{stats,contributions}{,-small}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public GitHub activity"
+          git push

@@ -1,0 +1,85 @@
+// Run in the repository root. Offline by default. Node.js 22 or newer.
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {refresh} from './data.mjs';
+import {about,bio,card,projectHeading} from './cards.mjs';
+import {stats,contributions,runs} from './charts.mjs';
+import {esc} from './draw.mjs';
+
+const read = f=>readFileSync(f,'utf8').replaceAll('\r\n','\n');
+const projects = JSON.parse(read('scripts/projects.json'));
+const snapshot = 'scripts/snapshot.json';
+const d = process.argv.includes('--refresh') ? await refresh() : JSON.parse(read(snapshot));
+const files = new Map();
+const root = 'assets/grid/';
+const gh = 'https://github.com/Arnab-apk/';
+const release = gh+'Hopping_Guide/releases/latest';
+const listen = gh+'Roomi/commit/2654ba8961bbd50ceb17a0dbee845c0f1d1e5606';
+const contact = '[Portfolio](https://arnab-portfolio-gilt.vercel.app/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/arnab-mandal-00200131a/) &nbsp; · &nbsp; [Email](mailto:arnabmandal216@gmail.com)';
+const identity = 'Arnab Mandal · Computer Science and Engineering undergraduate at Academy of Technology · @Arnab-apk';
+const picture = (id,alt,ext='svg') =>
+  `<picture>
+  <source media="(max-width: 640px)" srcset="./${root}${id}-small.${ext}">
+  <img src="./${root}${id}.${ext}" width="100%" alt="${esc(alt)}">
+</picture>`;
+const linked = (p,body)=>`<a href="${gh+p.repo}">${body}</a>`;
+const alt = p=>p.name+' — '+p.description+' '+p.stack.join(', ')+'. Open repository.';
+const pair = group => '<p align="center">\n'+group.map(p=>linked(p,
+  `<img src="./${root}${p.id}.svg" width="410" alt="${esc(alt(p))}">`)).join('\n')+'\n</p>';
+const {best,active}=runs(d);
+const languages = Object.entries(d.languages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ');
+const statsAlt=d.count+' public non-fork repositories on '+d.asOf+'. Primary language counts: '+languages+'.';
+const calendarAlt=d.start+' to '+d.end+' · '+d.total+' contributions on '+active+' days. Longest streak within this calendar: '+best+' days.';
+const details=projects.map(p=>{
+  const extra=p.id==='uma'?' · [Latest release]('+release+')':'';
+  const body=p.description.replace('Listen Along','[Listen Along]('+listen+')');
+  return '### ['+p.name+']('+gh+p.repo+')'+extra+'\n\n'+body+'\n\n'+p.stack.map(s=>'`'+s+'`').join(' ');
+}).join('\n\n');
+const md=[
+  '<!-- Edit scripts/projects.json and scripts/build.mjs, then run node scripts/build.mjs -->',
+  picture('hero',identity,'png'), contact,
+  picture('about',bio.map(([k,v])=>k+' — '+v).join(' ')),
+  picture('stats',statsAlt), picture('contributions',calendarAlt),
+  picture('projects','Selected projects. Each card opens its repository.'),
+  linked(projects[0],picture('uma',alt(projects[0]))),
+  pair(projects.slice(1,3)), pair(projects.slice(3,5)),
+  '[Uma release]('+release+') &nbsp; · &nbsp; [Listen Along commit]('+listen+')',
+  '<details>\n<summary>Profile and project links in plain text</summary>',
+  '## Arnab Mandal',
+  'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
+  contact, details,
+  '### GitHub activity',
+  statsAlt+'\n\n'+calendarAlt+'\n\n[Repositories](https://github.com/Arnab-apk?tab=repositories) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
+  '</details>'
+].map(block=>block.startsWith('<picture>') || block.startsWith('<a href=') ?
+  '<p align="center">\n'+block+'\n</p>' : block).join('\n\n')+'\n';
+
+assert.equal(d.levels.length,(Date.parse(d.end)-Date.parse(d.start))/86400000+1);
+assert(/^[0-4]+$/.test(d.levels) && active<=d.total);
+assert.equal(Object.values(d.quarters).reduce((a,b)=>a+b,0),d.count);
+assert(Object.values(d.languages).reduce((a,b)=>a+b,0)<=d.count);
+assert.equal(projects.length,5);
+assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
+for (const small of [false,true]) {
+  const suffix = small?'-small':'';
+  for(const [name,body] of Object.entries({
+    about:about(small),stats:stats(d,small),contributions:contributions(d,small),
+    projects:projectHeading(small),uma:card(projects[0],!small)
+  })) files.set(root+name+suffix+'.svg',body);
+  const png=readFileSync(root+'hero'+suffix+'.png');
+  assert.equal(png.subarray(1,4).toString(),'PNG');
+  assert.equal(png.readUInt32BE(16),small?840:1760);
+}
+for(const p of projects.slice(1)) files.set(root+p.id+'.svg',card(p));
+for(const [_,src] of md.matchAll(/(?:src|srcset)="\.\/([^"]+)"/g))
+  assert(files.has(src)||src.endsWith('.png'),src);
+for(const svg of files.values()) assert(!/<script|foreignObject|href=|NaN|undefined|<style/i.test(svg));
+files.set(snapshot,JSON.stringify(d,null,2)+'\n');
+files.set('README.md',md);
+mkdirSync(root,{recursive:true});
+for(const [file,body] of files) {
+  if(process.argv.includes('--check')) assert(read(file)===body,'Out of date: '+file);
+  else writeFileSync(file,body);
+}
+console.log(process.argv.includes('--check')?'Verified':'Built',files.size,'files and checked both header PNGs.');
+console.log(calendarAlt);
