@@ -39,7 +39,7 @@ test('contact links and all repositories have visible links and text equivalents
   }
   assert(md.includes('[Portfolio](') && md.includes('[LinkedIn](') && md.includes('[Email](mailto:'));
   assert(md.includes('/releases/latest)') && md.includes('/Roomi/commit/'));
-  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,11);
+  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,12);
 });
 test('every logo has a label in both layouts and in the text version',()=>{
   const tools=JSON.parse(readFileSync('scripts/stack.json','utf8'));
@@ -55,7 +55,9 @@ test('every logo has a label in both layouts and in the text version',()=>{
 });
 test('motion opts in and the header has a PNG fallback',()=>{
   const md=readFileSync('README.md','utf8');
-  for(const id of ['hero','hero-small','stack-motion','stack-motion-small','uma-motion','uma-motion-small','roomi-motion']){
+  const ids=[...md.matchAll(/no-preference\)" srcset="\.\/assets\/grid\/([^"]+)\.svg"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,20);
+  for(const id of ids){
     const svg=readFileSync('assets/grid/'+id+'.svg','utf8');
     assert(svg.includes('@media (prefers-reduced-motion: no-preference)') && svg.includes('@keyframes'),id);
     assert.doesNotMatch(svg,/<script|<foreignObject|@import|url\(|href="https?:/i);
@@ -63,5 +65,16 @@ test('motion opts in and the header has a PNG fallback',()=>{
     assert(md.includes('/'+fallback));
     assert(md.includes('no-preference)" srcset="./assets/grid/'+id+'.svg"'));
     if(fallback.endsWith('.svg')) assert(!readFileSync('assets/grid/'+fallback,'utf8').includes('@keyframes'));
+  }
+});
+test('the name, portrait and chart sequences match the data and static art',()=>{
+  const art=id=>readFileSync('assets/grid/'+id+'.svg','utf8');
+  const d=JSON.parse(readFileSync('scripts/snapshot.json','utf8'));
+  for(const suffix of ['','-small']){
+    const hero=art('hero'+suffix);
+    assert.equal((hero.match(/class="scramble"/g)||[]).length,73);
+    assert((hero.match(/class="shutter"/g)||[]).length>=36);
+    assert.equal((art('contributions-motion'+suffix).match(/class="tile"/g)||[]).length,d.levels.length);
+    assert.equal((art('stats-motion'+suffix).match(/class="tile"/g)||[]).length,100);
   }
 });

@@ -1,17 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="307" viewBox="0 0 420 307" role="img">
 <title>About Arnab Mandal</title>
 <g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
-<rect x="0.5" y="0.5" width="419" height="306" rx="12" fill="#09150e" stroke="#193523"/><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">About</text>
+<rect x="0.5" y="0.5" width="419" height="306" rx="12" fill="#09150e" stroke="#193523"/>
+<g class="line"><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">About</text>
 <text x="123.85" y="37" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">~/arnab-apk</text>
-<rect x="18" y="54" width="384" height="235" rx="8" fill="none" stroke="#193523"/><text x="36" y="82" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="start">$ cat about.txt</text>
-<path d="M44 113 v126" fill="none" stroke="#26a647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="107" width="12" height="12" rx="2" fill="#41d95a" stroke="none"/><text x="66" y="118" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">me</text>
-<text x="123" y="118" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">I like building software</text>
-<text x="123" y="138" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">people can use together.</text>
-<rect x="38" y="170" width="12" height="12" rx="2" fill="#26a647" stroke="none"/><text x="66" y="181" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">uma</text>
-<text x="123" y="181" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">Plan a walk through Kolkata</text>
-<text x="123" y="201" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">with friends.</text>
-<rect x="38" y="233" width="12" height="12" rx="2" fill="#26a647" stroke="none"/><text x="66" y="244" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">roomi</text>
-<text x="123" y="244" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">Listen to the same song miles</text>
-<text x="123" y="264" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">apart.</text>
+</g>
+<rect x="18" y="54" width="384" height="235" rx="8" fill="none" stroke="#193523"/><g class="type"><text x="36" y="82" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="start">$ cat about.txt</text>
+</g>
+<g class="branch"><path d="M44 113 v126" fill="none" stroke="#26a647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="tile"><rect x="38" y="107" width="12" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="line"><text x="66" y="118" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">me</text>
+</g>
+<g class="line"><text x="123" y="118" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">I like building software</text>
+</g>
+<g class="line"><text x="123" y="138" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">people can use together.</text>
+</g>
+<g class="tile"><rect x="38" y="170" width="12" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="line"><text x="66" y="181" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">uma</text>
+</g>
+<g class="line"><text x="123" y="181" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">Plan a walk through Kolkata</text>
+</g>
+<g class="line"><text x="123" y="201" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">with friends.</text>
+</g>
+<g class="tile"><rect x="38" y="233" width="12" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="line"><text x="66" y="244" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">roomi</text>
+</g>
+<g class="line"><text x="123" y="244" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">Listen to the same song miles</text>
+</g>
+<g class="line"><text x="123" y="264" fill="#edf7ef" font-size="14.4" font-weight="400" text-anchor="start">apart.</text>
+</g>
 </g>
 </svg>

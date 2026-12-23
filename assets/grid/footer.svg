@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="132" viewBox="0 0 880 132" role="img">
+<title>Profile repository on GitHub</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<rect x="0.5" y="0.5" width="879" height="131" rx="12" fill="#09150e" stroke="#193523"/>
+<g class="type"><text x="24" y="36" fill="#e9f7ec" font-size="15" font-weight="700" text-anchor="start">$ git remote get-url origin</text>
+</g>
+<g class="tile"><rect x="24" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="37.87" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="51.73" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="65.6" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="79.47" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="93.33" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="107.2" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="121.07" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="134.93" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="148.8" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="162.67" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="176.53" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile"><rect x="190.4" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="204.27" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="218.13" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="232" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="245.87" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="259.73" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="273.6" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="287.47" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="301.33" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="315.2" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="329.07" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="342.93" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile"><rect x="356.8" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="370.67" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="384.53" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="398.4" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="412.27" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="426.13" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="440" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="453.87" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="467.73" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="481.6" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="495.47" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="509.33" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile"><rect x="523.2" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="537.07" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="550.93" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="564.8" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="578.67" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="592.53" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="606.4" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="620.27" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="634.13" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="648" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="661.87" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="675.73" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="689.6" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="703.47" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="717.33" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="731.2" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="745.07" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="758.93" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="772.8" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="786.67" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="800.53" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="814.4" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="828.27" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="842.13" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="line"><text x="24" y="101" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">https://github.com/Arnab-apk/Arnab-apk.git</text>
+</g>
+<g class="line"><text x="856" y="101" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="end">branch / arnab</text>
+</g>
+</g>
+</svg>

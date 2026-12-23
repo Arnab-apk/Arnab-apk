@@ -45,7 +45,9 @@ GitHub displays the root README of the public [Arnab-apk/Arnab-apk](https://gith
 | `assets/grid/projects.svg`, `assets/grid/projects-small.svg` | Project heading |
 | `assets/grid/uma.svg`, `assets/grid/uma-small.svg` | Featured project |
 | `assets/grid/market-events.svg`, `assets/grid/shenron.svg`, `assets/grid/roomi.svg`, `assets/grid/model-studyplace.svg` | Individually linked project cards |
-| `assets/grid/stack-motion.svg`, `assets/grid/stack-motion-small.svg`, `assets/grid/uma-motion.svg`, `assets/grid/uma-motion-small.svg`, `assets/grid/roomi-motion.svg` | Motion variants selected by the README only when permitted |
+| `assets/grid/<section>-motion.svg`, `assets/grid/<section>-motion-small.svg` | Animated counterparts for about, stack, stats, contributions, projects, uma and footer. The remaining four project cards each have a desktop motion SVG that scales to fit. |
+| `assets/grid/footer.svg`, `assets/grid/footer-small.svg` | Terminal link to the profile repository |
+| `scripts/sequence.mjs` | Shared timing, concentric portrait bands, seeded tile pattern, terminal and footer |
 | `scripts/build.mjs` | Contact links, Markdown, alt text and consistency checks |
 | `scripts/projects.json` | Project descriptions, repositories and stacks. Keep Uma first for the featured layout. |
 | `scripts/cards.mjs`, `scripts/draw.mjs` | About copy, line wrapping, icons, SVG shapes and palette |
@@ -67,11 +69,13 @@ node scripts/build.mjs
 node scripts/build.mjs --check
 ```
 
-Do not commit `node_modules`. If the identity changes, update the image text in `scripts/hero.mjs` and its text equivalents in `scripts/build.mjs`.
+Do not commit `node_modules`. If the identity changes, update the pixel glyphs in `scripts/letters.mjs`, the image text in `scripts/hero.mjs` and its text equivalents in `scripts/build.mjs`.
 
 ## Motion and logos
 
-The header highlights the name in a wave. A cursor pulses beside the prompt, a green border moves between tools, a light follows Uma’s route and Roomi has a moving equalizer. They run inside local SVG images with CSS and never modify the activity data. The browser must allow motion. With reduced motion enabled the header uses a PNG and the remaining artwork stays still. Some GitHub clients may display static previews.
+The portrait opens from the center. Scattered squares resolve into the name from left to right. The terminal prints each line, the repository bars drop into place, and the calendar fills by week. The project cards enter in sequence. The closing terminal links to this repository. Its progress bar is decorative. The displayed command reads the Git remote URL and never runs on a visitor’s device.
+
+Each panel runs its own 14-second build and hold loop in an SVG image. Loading, scrolling and image caching can shift timing between panels. The logo highlights, cursor, route and equalizer have independent cycles. All motion is optional. The README selects a fully drawn static image when reduced motion is enabled or a client ignores picture sources. No scripts or external requests are embedded in the graphics.
 
 Reorder or remove tools in `scripts/stack.json` and run `node scripts/build.mjs`. Labels appear in the graphic, image alt text and plain-text disclosure. The selected paths come from [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0) under [CC0](https://github.com/simple-icons/simple-icons/blob/16.41.0/LICENSE.md). Logos identify the tools used. Trademarks belong to their owners. No icon service or runtime package is required.
 

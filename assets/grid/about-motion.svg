@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="229" viewBox="0 0 880 229" role="img">
+<title>About Arnab Mandal</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<rect x="0.5" y="0.5" width="879" height="228" rx="12" fill="#09150e" stroke="#193523"/><style>@media (prefers-reduced-motion: no-preference){
+  .line,.tile,.drop,.type,.branch,.copy{animation:appear 14s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+  @keyframes appear {0%{opacity:0;transform:translateY(4px)} 3%,90%{opacity:1;transform:none} 93%,100%{opacity:0}}
+  .tile{animation-name:pop}
+  @keyframes pop {0%{opacity:0;transform:scale(.05)} 1.7%{opacity:1;transform:scale(1.08)} 2.6%,90%{opacity:1;transform:none} 93%,100%{opacity:0;transform:scale(.05)}}
+  .drop{animation-name:fall}
+  @keyframes fall {0%{opacity:0;transform:translateY(-46px)} 2.7%{opacity:1;transform:translateY(2px)} 3.7%,90%{opacity:1;transform:none} 93%,100%{opacity:0;transform:translateY(6px)}}
+  .branch{animation-name:grow;transform-origin:top}
+  @keyframes grow {0%{transform:scaleY(0)} 4%,90%{transform:scaleY(1)} 93%,100%{transform:scaleY(0)}}
+  .type{animation-name:type;animation-timing-function:steps(20,end)}
+  @keyframes type {0%,94%,100%{clip-path:inset(0 100% 0 0)} 7%,93%{clip-path:inset(0 0 0 0)}}
+  .copy{animation-name:read}
+  @keyframes read {0%{opacity:.24;transform:translateY(4px)} 3%,94%{opacity:1;transform:none} 97%,100%{opacity:.24}}
+}</style>
+<g class="line" style="animation-delay:80ms"><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">About</text>
+<text x="123.85" y="37" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">~/arnab-apk</text>
+</g>
+<rect x="18" y="54" width="844" height="157" rx="8" fill="none" stroke="#193523"/><g class="type" style="animation-delay:320ms"><text x="36" y="82" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="start">$ cat about.txt</text>
+</g>
+<g class="branch" style="animation-delay:1160ms"><path d="M44 113 v68" fill="none" stroke="#26a647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="tile" style="animation-delay:1130ms"><rect x="38" y="107" width="12" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="line" style="animation-delay:1190ms"><text x="66" y="118" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">me</text>
+</g>
+<g class="line" style="animation-delay:1260ms"><text x="153" y="118" fill="#edf7ef" font-size="16" font-weight="400" text-anchor="start">I like building software people can use together.</text>
+</g>
+<g class="tile" style="animation-delay:1540ms"><rect x="38" y="141" width="12" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="line" style="animation-delay:1600ms"><text x="66" y="152" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">uma</text>
+</g>
+<g class="line" style="animation-delay:1670ms"><text x="153" y="152" fill="#edf7ef" font-size="16" font-weight="400" text-anchor="start">Plan a walk through Kolkata with friends.</text>
+</g>
+<g class="tile" style="animation-delay:1950ms"><rect x="38" y="175" width="12" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="line" style="animation-delay:2010ms"><text x="66" y="186" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">roomi</text>
+</g>
+<g class="line" style="animation-delay:2080ms"><text x="153" y="186" fill="#edf7ef" font-size="16" font-weight="400" text-anchor="start">Listen to the same song miles apart.</text>
+</g>
+</g>
+</svg>

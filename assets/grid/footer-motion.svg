@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="132" viewBox="0 0 880 132" role="img">
+<title>Profile repository on GitHub</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<rect x="0.5" y="0.5" width="879" height="131" rx="12" fill="#09150e" stroke="#193523"/><style>@media (prefers-reduced-motion: no-preference){
+  .line,.tile,.drop,.type,.branch,.copy{animation:appear 14s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+  @keyframes appear {0%{opacity:0;transform:translateY(4px)} 3%,90%{opacity:1;transform:none} 93%,100%{opacity:0}}
+  .tile{animation-name:pop}
+  @keyframes pop {0%{opacity:0;transform:scale(.05)} 1.7%{opacity:1;transform:scale(1.08)} 2.6%,90%{opacity:1;transform:none} 93%,100%{opacity:0;transform:scale(.05)}}
+  .drop{animation-name:fall}
+  @keyframes fall {0%{opacity:0;transform:translateY(-46px)} 2.7%{opacity:1;transform:translateY(2px)} 3.7%,90%{opacity:1;transform:none} 93%,100%{opacity:0;transform:translateY(6px)}}
+  .branch{animation-name:grow;transform-origin:top}
+  @keyframes grow {0%{transform:scaleY(0)} 4%,90%{transform:scaleY(1)} 93%,100%{transform:scaleY(0)}}
+  .type{animation-name:type;animation-timing-function:steps(20,end)}
+  @keyframes type {0%,94%,100%{clip-path:inset(0 100% 0 0)} 7%,93%{clip-path:inset(0 0 0 0)}}
+  .copy{animation-name:read}
+  @keyframes read {0%{opacity:.24;transform:translateY(4px)} 3%,94%{opacity:1;transform:none} 97%,100%{opacity:.24}}
+}</style>
+<g class="type" style="animation-delay:150ms"><text x="24" y="36" fill="#e9f7ec" font-size="15" font-weight="700" text-anchor="start">$ git remote get-url origin</text>
+</g>
+<g class="tile" style="animation-delay:980ms"><rect x="24" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1011ms"><rect x="37.87" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1042ms"><rect x="51.73" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1073ms"><rect x="65.6" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1103ms"><rect x="79.47" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1134ms"><rect x="93.33" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1165ms"><rect x="107.2" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1196ms"><rect x="121.07" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1227ms"><rect x="134.93" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1258ms"><rect x="148.8" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1288ms"><rect x="162.67" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1319ms"><rect x="176.53" y="55" width="11.87" height="12" rx="2" fill="#113c25" stroke="none"/></g>
+<g class="tile" style="animation-delay:1350ms"><rect x="190.4" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1381ms"><rect x="204.27" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1412ms"><rect x="218.13" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1443ms"><rect x="232" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1473ms"><rect x="245.87" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1504ms"><rect x="259.73" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1535ms"><rect x="273.6" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1566ms"><rect x="287.47" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1597ms"><rect x="301.33" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1628ms"><rect x="315.2" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1658ms"><rect x="329.07" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1689ms"><rect x="342.93" y="55" width="11.87" height="12" rx="2" fill="#0d562f" stroke="none"/></g>
+<g class="tile" style="animation-delay:1720ms"><rect x="356.8" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1751ms"><rect x="370.67" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1782ms"><rect x="384.53" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1813ms"><rect x="398.4" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1843ms"><rect x="412.27" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1874ms"><rect x="426.13" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1905ms"><rect x="440" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1936ms"><rect x="453.87" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1967ms"><rect x="467.73" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:1998ms"><rect x="481.6" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:2028ms"><rect x="495.47" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:2059ms"><rect x="509.33" y="55" width="11.87" height="12" rx="2" fill="#087835" stroke="none"/></g>
+<g class="tile" style="animation-delay:2090ms"><rect x="523.2" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2121ms"><rect x="537.07" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2152ms"><rect x="550.93" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2183ms"><rect x="564.8" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2213ms"><rect x="578.67" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2244ms"><rect x="592.53" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2275ms"><rect x="606.4" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2306ms"><rect x="620.27" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2337ms"><rect x="634.13" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2368ms"><rect x="648" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2398ms"><rect x="661.87" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2429ms"><rect x="675.73" y="55" width="11.87" height="12" rx="2" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:2460ms"><rect x="689.6" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2491ms"><rect x="703.47" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2522ms"><rect x="717.33" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2553ms"><rect x="731.2" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2583ms"><rect x="745.07" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2614ms"><rect x="758.93" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2645ms"><rect x="772.8" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2676ms"><rect x="786.67" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2707ms"><rect x="800.53" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2738ms"><rect x="814.4" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2768ms"><rect x="828.27" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:2799ms"><rect x="842.13" y="55" width="11.87" height="12" rx="2" fill="#41d95a" stroke="none"/></g>
+<g class="line" style="animation-delay:2800ms"><text x="24" y="101" fill="#41d95a" font-size="15" font-weight="700" text-anchor="start">https://github.com/Arnab-apk/Arnab-apk.git</text>
+</g>
+<g class="line" style="animation-delay:3050ms"><text x="856" y="101" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="end">branch / arnab</text>
+</g>
+</g>
+</svg>

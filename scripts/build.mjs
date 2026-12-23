@@ -5,7 +5,8 @@ import {refresh} from './data.mjs';
 import {about,bio,card,projectHeading} from './cards.mjs';
 import {stats,contributions,runs} from './charts.mjs';
 import {esc} from './draw.mjs';
-import {hero,stack,stackAlt} from './motion.mjs';
+import {stack,stackAlt} from './motion.mjs';
+import {hero,footer} from './sequence.mjs';
 
 const read = f=>readFileSync(f,'utf8').replaceAll('\r\n','\n');
 const projects = JSON.parse(read('scripts/projects.json'));
@@ -20,9 +21,11 @@ const contact = '[Portfolio](https://arnab-portfolio-gilt.vercel.app/) &nbsp; ·
 const identity = 'Arnab Mandal · Computer Science and Engineering undergraduate at Academy of Technology · @Arnab-apk';
 // Select motion in the outer document. Some clients don't pass the user's
 // reduced-motion setting into an SVG loaded through an image element.
-const animated=new Set(['stack','uma','roomi']);
+const wide=new Set(['hero','about','stack','stats','contributions','projects','uma','footer']);
+const animated=new Set([...wide,...projects.map(p=>p.id)]);
+animated.delete('hero');
 function picture(id,alt,width='100%') {
-  const mobile=id!=='roomi';
+  const mobile=wide.has(id);
   const ext=id==='hero'?'png':'svg';
   const motion=id==='hero'?'':animated.has(id)?'-motion':null;
   const parts=['<picture>'];
@@ -38,8 +41,7 @@ function picture(id,alt,width='100%') {
 }
 const linked = (p,body)=>`<a href="${gh+p.repo}">${body}</a>`;
 const alt = p=>p.name+' — '+p.description+' '+p.stack.join(', ')+'. Open repository.';
-const pair = group => '<p align="center">\n'+group.map(p=>linked(p,p.id==='roomi'?picture(p.id,alt(p),'410'):
-  `<img src="./${root}${p.id}.svg" width="410" alt="${esc(alt(p))}">`)).join('\n')+'\n</p>';
+const pair = group => '<p align="center">\n'+group.map(p=>linked(p,picture(p.id,alt(p),'410'))).join('\n')+'\n</p>';
 const {best,active}=runs(d);
 const languages = Object.entries(d.languages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ');
 const statsAlt=d.count+' public non-fork repositories on '+d.asOf+'. Primary language counts: '+languages+'.';
@@ -59,6 +61,7 @@ const md=[
   linked(projects[0],picture('uma',alt(projects[0]))),
   pair(projects.slice(1,3)), pair(projects.slice(3,5)),
   '[Uma release]('+release+') &nbsp; · &nbsp; [Listen Along commit]('+listen+')',
+  linked({repo:'Arnab-apk'},picture('footer','Open the source for this profile on GitHub')),
   '<details>\n<summary>Profile and project links in plain text</summary>',
   '## Arnab Mandal',
   'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
@@ -79,16 +82,16 @@ for (const small of [false,true]) {
   const suffix = small?'-small':'';
   for(const [name,body] of Object.entries({
     about:about(small),stack:stack(small),stats:stats(d,small),contributions:contributions(d,small),
-    projects:projectHeading(small),uma:card(projects[0],!small)
+    projects:projectHeading(small),uma:card(projects[0],!small),footer:footer(small)
   })) files.set(root+name+suffix+'.svg',body);
   const png=readFileSync(root+'hero'+suffix+'.png');
   assert.equal(png.subarray(1,4).toString(),'PNG');
   assert.equal(png.readUInt32BE(16),small?840:1760);
   files.set(root+'hero'+suffix+'.svg',hero(png,small,identity));
 }
-for(const p of projects.slice(1)) files.set(root+p.id+'.svg',card(p));
+for(const [index,p] of projects.entries()) if(index) files.set(root+p.id+'.svg',card(p,false,index));
 for(const id of animated) {
-  for(const suffix of id==='roomi'?['']:['','-small']){
+  for(const suffix of wide.has(id)?['','-small']:['']){
     const key=root+id+suffix+'.svg';
     const art=files.get(key);
     files.set(root+id+'-motion'+suffix+'.svg',art);
