@@ -79,7 +79,7 @@ const plain=[
   'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
   contact, stackAlt, '## Selected projects',details,
   '## GitHub activity',
-  statsAlt+'\n\n'+calendarAlt+'\n\n[Repositories](https://github.com/Arnab-apk?tab=repositories) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
+  statsAlt+'\n\n'+calendarAlt+'\n\n[Repository directory](./REPOSITORIES.md) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
   '[Back to the profile](https://github.com/Arnab-apk)'
 ].join('\n\n')+'\n';
 

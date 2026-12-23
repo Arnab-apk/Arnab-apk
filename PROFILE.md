@@ -44,6 +44,6 @@ I built a 3D viewer and a chat panel for exploring models like a jet engine and 
 
 2025-12-21 to 2026-12-22 · 567 contributions on 125 days. Longest streak within this calendar: 52 days.
 
-[Repositories](https://github.com/Arnab-apk?tab=repositories) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)
+[Repository directory](./REPOSITORIES.md) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)
 
 [Back to the profile](https://github.com/Arnab-apk)

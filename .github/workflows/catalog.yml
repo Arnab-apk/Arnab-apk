@@ -1,0 +1,31 @@
+name: Organize public repositories
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: write
+concurrency: repository-directory
+jobs:
+  directory:
+    if: github.repository == 'Arnab-apk/Arnab-apk' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --test scripts/catalog.test.mjs
+      - run: node scripts/catalog.mjs --public
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Update directory only when changed
+        run: |
+          git add REPOSITORIES.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh repository directory"
+          git push
