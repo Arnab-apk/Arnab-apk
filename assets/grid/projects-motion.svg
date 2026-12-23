@@ -15,8 +15,7 @@
   .copy{animation-name:read}
   @keyframes read {0%{opacity:.24;transform:translateY(4px)} 3%,94%{opacity:1;transform:none} 97%,100%{opacity:.24}}
 }</style>
-<g class="line" style="animation-delay:0ms"><g transform="translate(0 3)"><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">Projects</text>
-<text x="154.95999999999998" y="37" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">select a card to open</text>
+<g class="line" style="animation-delay:0ms"><g transform="translate(0 3)"><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">Selected projects</text>
 </g>
 </g>
 <g class="tile" style="animation-delay:200ms"><rect x="568" y="29" width="9" height="9" rx="1.5" fill="#12251a" stroke="none"/></g>

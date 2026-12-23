@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132" height="49" viewBox="0 0 132 49" role="img">
+<title>Portfolio</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<g transform="translate(0 0)"><rect x="0.5" y="0.5" width="127" height="48" rx="12" fill="#09150e" stroke="#193523"/><g transform="translate(14.155000000000001 16)"><g transform="scale(0.7083333333333334)"><path d="M3 6 H21 V20 H3 Z M8 6 V3 H16 V6 M3 11 L12 14 L21 11 M12 12 V16" fill="none" stroke="#41d95a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="38.155" y="29.285" fill="#edf7ef" font-size="14.5" font-weight="700" text-anchor="start">Portfolio</text>
+</g>
+</g>
+</svg>

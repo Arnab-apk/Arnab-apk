@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="340" height="66" viewBox="0 0 340 66" role="img">
+<title>LinkedIn</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<g transform="translate(7 0)"><rect x="0.5" y="0.5" width="325" height="65" rx="12" fill="#09150e" stroke="#193523"/><g transform="translate(25 21)"><g transform="scale(1)"><rect width="21" height="21" x="1" y="1" rx="3" fill="#41d95a"/><circle cx="6" cy="6" r="1.65" fill="#09150e"/><path fill="#09150e" d="M4.6 9h2.8v9.7H4.6zM10 9h2.7v1.4Q14 8.5 16.2 9Q19 9.4 19 13v5.7h-2.9V13q0-1.8-1.5-1.8-1.8 0-1.8 2.2v5.3H10z"/></g></g>
+<text x="64" y="39.27" fill="#edf7ef" font-size="19" font-weight="700" text-anchor="start">LinkedIn</text>
+<g transform="translate(284 23)"><path d="M2 17 L16 3 M4 3 H16 V15" fill="none" stroke="#a4c6b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</g>
+</svg>

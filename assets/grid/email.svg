@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="330" height="66" viewBox="0 0 330 66" role="img">
+<title>Email</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<g transform="translate(7 0)"><rect x="0.5" y="0.5" width="322" height="65" rx="12" fill="#09150e" stroke="#193523"/><g transform="translate(25 21)"><g transform="scale(1)"><path d="M2 5 H22 V19 H2 Z M2 6 L12 13 L22 6" fill="none" stroke="#41d95a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="64" y="39.27" fill="#edf7ef" font-size="19" font-weight="700" text-anchor="start">Email</text>
+<g transform="translate(281 23)"><path d="M2 17 L16 3 M4 3 H16 V15" fill="none" stroke="#a4c6b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</g>
+</svg>

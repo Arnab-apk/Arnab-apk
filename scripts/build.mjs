@@ -2,7 +2,7 @@
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {refresh} from './data.mjs';
-import {about,bio,card,projectHeading} from './cards.mjs';
+import {about,bio,card,projectHeading,contactButton} from './cards.mjs';
 import {stats,contributions,runs} from './charts.mjs';
 import {esc} from './draw.mjs';
 import {stack,stackAlt} from './motion.mjs';
@@ -17,7 +17,17 @@ const root = 'assets/grid/';
 const gh = 'https://github.com/Arnab-apk/';
 const release = gh+'Hopping_Guide/releases/latest';
 const listen = gh+'Roomi/commit/2654ba8961bbd50ceb17a0dbee845c0f1d1e5606';
-const contact = '[Portfolio](https://arnab-portfolio-gilt.vercel.app/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/arnab-mandal-00200131a/) &nbsp; · &nbsp; [Email](mailto:arnabmandal216@gmail.com)';
+const contacts=[
+  ['Portfolio','https://arnab-portfolio-gilt.vercel.app/'],
+  ['LinkedIn','https://www.linkedin.com/in/arnab-mandal-00200131a/'],
+  ['Email','mailto:arnabmandal216@gmail.com']
+];
+const contact = contacts.map(([label,url])=>'['+label+']('+url+')').join(' · ');
+const buttons = contacts.map(([label,url],i)=>{
+  const base=root+label.toLowerCase();
+  for(const small of [false,true]) files.set(base+(small?'-small':'')+'.svg',contactButton(label,i,small));
+  return `<a href="${url}"><picture><source media="(max-width: 640px)" srcset="./${base}-small.svg"><img src="./${base}.svg" width="${i===1?34:33}%" alt="${label}"></picture></a>`;
+}).join('');
 const identity = 'Arnab Mandal · Computer Science and Engineering undergraduate at Academy of Technology · @Arnab-apk';
 // Select motion in the outer document. Some clients don't pass the user's
 // reduced-motion setting into an SVG loaded through an image element.
@@ -41,7 +51,7 @@ function picture(id,alt,width='100%') {
 }
 const linked = (p,body)=>`<a href="${gh+p.repo}">${body}</a>`;
 const alt = p=>p.name+' — '+p.description+' '+p.stack.join(', ')+'. Open repository.';
-const pair = group => '<p align="center">\n'+group.map(p=>linked(p,picture(p.id,alt(p),'410'))).join('\n')+'\n</p>';
+const pair = group => '<p align="center">\n'+group.map(p=>linked(p,picture(p.id,alt(p),'422'))).join('')+'\n</p>';
 const {best,active}=runs(d);
 const languages = Object.entries(d.languages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ');
 const statsAlt=d.count+' public non-fork repositories on '+d.asOf+'. Primary language counts: '+languages+'.';
@@ -53,24 +63,24 @@ const details=projects.map(p=>{
 }).join('\n\n');
 const md=[
   '<!-- Edit scripts/projects.json and scripts/build.mjs, then run node scripts/build.mjs -->',
-  picture('hero',identity), contact,
+  picture('hero',identity), buttons,
   picture('about',bio.map(([k,v])=>k+' — '+v).join(' ')),
   picture('stack',stackAlt),
   picture('stats',statsAlt), picture('contributions',calendarAlt),
   picture('projects','Selected projects. Each card opens its repository.'),
   linked(projects[0],picture('uma',alt(projects[0]))),
   pair(projects.slice(1,3)), pair(projects.slice(3,5)),
-  '[Uma release]('+release+') &nbsp; · &nbsp; [Listen Along commit]('+listen+')',
-  linked({repo:'Arnab-apk'},picture('footer','Open the source for this profile on GitHub')),
-  '<details>\n<summary>Profile and project links in plain text</summary>',
-  '## Arnab Mandal',
-  'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
-  contact, stackAlt, details,
-  '### GitHub activity',
-  statsAlt+'\n\n'+calendarAlt+'\n\n[Repositories](https://github.com/Arnab-apk?tab=repositories) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
-  '</details>'
+  '<a href="./PROFILE.md">'+picture('footer','Text version and project links, including the Uma release and Listen Along commit')+'</a>'
 ].map(block=>block.startsWith('<picture>') || block.startsWith('<a href=') ?
   '<p align="center">\n'+block+'\n</p>' : block).join('\n\n')+'\n';
+const plain=[
+  '# Arnab Mandal',
+  'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
+  contact, stackAlt, '## Selected projects',details,
+  '## GitHub activity',
+  statsAlt+'\n\n'+calendarAlt+'\n\n[Repositories](https://github.com/Arnab-apk?tab=repositories) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
+  '[Back to the profile](https://github.com/Arnab-apk)'
+].join('\n\n')+'\n';
 
 assert.equal(d.levels.length,(Date.parse(d.end)-Date.parse(d.start))/86400000+1);
 assert(/^[0-4]+$/.test(d.levels) && active<=d.total);
@@ -107,6 +117,7 @@ for(const svg of files.values()) {
 }
 files.set(snapshot,JSON.stringify(d,null,2)+'\n');
 files.set('README.md',md);
+files.set('PROFILE.md',plain);
 mkdirSync(root,{recursive:true});
 for(const [file,body] of files) {
   if(process.argv.includes('--check')) assert(read(file)===body,'Out of date: '+file);

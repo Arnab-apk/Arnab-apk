@@ -29,9 +29,26 @@ export function about(small) {
   return svg(w,h,'About Arnab Mandal',b);
 }
 
+export function contactButton(label,i,small) {
+  const w=(i===1?34:33)*(small?4:10), h=small?49:66;
+  const gap=small?4:7, offset=i===0?0:gap;
+  const inner=w-gap*(i===1?2:1);
+  const icons=[
+    path('M3 6 H21 V20 H3 Z M8 6 V3 H16 V6 M3 11 L12 14 L21 11 M12 12 V16',green,1.9),
+    '<rect width="21" height="21" x="1" y="1" rx="3" fill="'+green+'"/><circle cx="6" cy="6" r="1.65" fill="#09150e"/><path fill="#09150e" d="M4.6 9h2.8v9.7H4.6zM10 9h2.7v1.4Q14 8.5 16.2 9Q19 9.4 19 13v5.7h-2.9V13q0-1.8-1.5-1.8-1.8 0-1.8 2.2v5.3H10z"/>',
+    path('M2 5 H22 V19 H2 Z M2 6 L12 13 L22 6',green,1.9)
+  ];
+  const size=small?14.5:19,icon=small?17:24;
+  const left=small?(inner-label.length*size*.58-icon-7)/2:25;
+  const glyph=shift(left,(h-icon)/2,'<g transform="scale('+icon/24+')">'+icons[i]+'</g>');
+  const arrow=small?'':shift(inner-42,23,path('M2 17 L16 3 M4 3 H16 V15',muted,2));
+  return svg(w,h,label,shift(offset,0,panel(inner,h)+glyph+
+    txt(left+icon+(small?7:15),h/2+size*.33,label,size,white,true)+arrow));
+}
+
 export function projectHeading(small) {
   const w=small?420:880;
-  let b=panel(w,67)+timing+cue('line',0,shift(0,3,heading('Projects','select a card to open')));
+  let b=panel(w,67)+timing+cue('line',0,shift(0,3,heading('Selected projects')));
   const n=small?7:24;
   b+=repeat(n,i=>cue('tile',200+i*1450/n,rect(w-24-12*n+i*12,29,9,9,greens[Math.floor(i*5/n)],1.5)));
   return svg(w,67,'Selected projects',b);
@@ -74,14 +91,13 @@ function route(compact=false) {
 export function card(p,wide=false,index=0) {
   const w=wide?880:420;
   const lines=wrap(p.description,wide?70:41);
-  const h=wide?209:p.id==='uma'?264:['shenron','market-events'].includes(p.id)?244:191;
-  if(90+21*(lines.length-1)>h-44) throw Error('Card overflow: '+p.name);
+  const h=wide?189:p.id==='uma'?244:['shenron','market-events'].includes(p.id)?224:171;
+  if(70+21*(lines.length-1)>h-44) throw Error('Card overflow: '+p.name);
   const start=180+index*330;
-  let b=panel(w,h)+timing+cue('line',start,shift(21,20,book)+txt(49,36,p.name,20,white,true)
-    +txt(49,57,'github.com/Arnab-apk/'+p.repo,12.4,muted));
-  b+=cue('tile',start+170,wide?shift(670,45,route()):shift(365,22,motif(p.id)));
-  lines.forEach((line,i)=>{b+=cue('copy',start+260+i*55,txt(22,90+i*21,line,wide?15:14.6));});
+  let b=panel(w,h)+timing+cue('line',start,shift(21,20,book)+txt(49,36,p.name,20,white,true));
+  b+=cue('tile',start+170,wide?shift(670,35,route()):shift(365,14,motif(p.id)));
+  lines.forEach((line,i)=>{b+=cue('copy',start+260+i*55,txt(22,70+i*21,line,wide?15:14.6));});
   b+=cue('line',start+630,rect(22,h-32,10,10,p.color)+txt(41,h-22,p.stack.join(' · '),13.6,muted));
-  if(!wide) b+=path('M384 '+(h-22)+' l10 -10 m-9 0 h9 v9',green,1.7);
-  return svg(w,h,p.name,b);
+  b+=path('M'+(wide?625:384)+' '+(h-22)+' l10 -10 m-9 0 h9 v9',green,1.7);
+  return index===0?svg(w,h,p.name,b):svg(w+7,h,p.name,shift(index%2?0:7,0,b));
 }

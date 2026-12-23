@@ -31,25 +31,31 @@ test('streaks are bounded by the displayed window, including ties and the last d
 });
 test('contact links and all repositories have visible links and text equivalents',()=>{
   const md=readFileSync('README.md','utf8');
+  const plain=readFileSync('PROFILE.md','utf8');
   const projects=JSON.parse(readFileSync('scripts/projects.json','utf8'));
   for(const p of projects){
     const url='https://github.com/Arnab-apk/'+p.repo;
     assert(md.includes('href="'+url+'"'));
-    assert(md.includes('['+p.name+']('+url+')'));
+    assert(plain.includes('['+p.name+']('+url+')'));
   }
-  assert(md.includes('[Portfolio](') && md.includes('[LinkedIn](') && md.includes('[Email](mailto:'));
-  assert(md.includes('/releases/latest)') && md.includes('/Roomi/commit/'));
-  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,12);
+  for(const label of ['Portfolio','LinkedIn','Email']){
+    const url=plain.split('['+label+'](')[1].split(')')[0];
+    assert(md.includes('href="'+url+'"') && md.includes('alt="'+label+'"'));
+  }
+  assert(plain.includes('/releases/latest)') && plain.includes('/Roomi/commit/'));
+  assert(md.includes('href="./PROFILE.md"'));
+  assert.doesNotMatch(md,/<details>|\]\(https?:|&nbsp;/);
+  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,15);
 });
 test('every logo has a label in both layouts and in the text version',()=>{
   const tools=JSON.parse(readFileSync('scripts/stack.json','utf8'));
-  const md=readFileSync('README.md','utf8');
+  const md=readFileSync('PROFILE.md','utf8');
   assert.equal(new Set(tools.map(t=>t.slug)).size,tools.length);
   for(const suffix of ['','-small']){
     const svg=readFileSync('assets/grid/stack'+suffix+'.svg','utf8');
     for(const t of tools){
       assert(svg.includes('>'+t.name+'</text>') && svg.includes('d="'+t.path+'"'));
-      assert(md.split('<details>')[1].includes(t.name));
+      assert(md.includes(t.name));
     }
   }
 });

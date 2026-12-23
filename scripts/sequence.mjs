@@ -1,4 +1,4 @@
-import {bg,svg,rect,txt,repeat,shift,green,muted,panel} from './draw.mjs';
+import {bg,svg,rect,txt,repeat,shift,green,path,panel} from './draw.mjs';
 import {lit} from './letters.mjs';
 
 // Each image has its own clock on GitHub. Positive delays and backwards fill
@@ -77,11 +77,10 @@ export function hero(png,small,identity){
 }
 
 export function footer(small) {
-  const w=small?420:880,h=small?126:132;
-  const n=small?31:60,pitch=(w-48)/n;
-  let body=panel(w,h)+timing+cue('type',150,txt(24,36,'$ git remote get-url origin',15,'#e9f7ec',true));
-  body+=repeat(n,i=>cue('tile',980+Math.round(1850*i/n),rect(+(24+i*pitch).toFixed(2),55,+(pitch-2).toFixed(2),12,['#113c25','#0d562f','#087835','#26a647',green][Math.floor(i*5/n)],2)));
-  body+=cue('line',2800,txt(24,101,'https://github.com/Arnab-apk/Arnab-apk.git',small?13.8:15,green,true));
-  if(!small)body+=cue('line',3050,txt(w-24,101,'branch / arnab',14,muted,false,'end'));
-  return svg(w,h,'Profile repository on GitHub',body);
+  const w=small?420:880,h=62,n=small?8:28;
+  let body=panel(w,h)+timing;
+  body+=repeat(n,i=>cue('tile',i*1500/n,rect(23+i*12,26,9,9,['#113c25','#0d562f','#087835','#26a647',green][Math.floor(i*5/n)],1.5)));
+  body+=txt(w-54,36,'Text version & project links',small?14:15,'#d7ecdd',true,'end');
+  body+=shift(w-39,24,path('M1 13 L13 1 M2 1 H13 V12',green,1.8));
+  return svg(w,h,'Text version and project links',body);
 }

@@ -1,6 +1,6 @@
 # Arnab Mandal · Profile grid
 
-The complete profile renders from `README.md` and `assets/grid/`. The included charts are dated snapshots. No server, client script, external image host, paid service or personal token is required. All commands below run from the repository root with Node.js 22 or 24.
+The complete profile renders from `README.md`, `PROFILE.md` and `assets/grid/`. The included charts are dated snapshots. No server, client script, external image host, paid service or personal token is required. All commands below run from the repository root with Node.js 22 or 24.
 
 ## Publish or install
 
@@ -15,7 +15,7 @@ node scripts/build.mjs --check
 git push origin arnab
 ```
 
-For a fresh installation from the archive, extract it separately. Clone the public profile and copy the contents of the extracted `profile` folder into the clone, including the hidden `.github` directory. Merge the directories so existing scripts and artwork remain intact. Keep the separate `source` directory outside the repository. For a static install, copy only `README.md` and `assets/grid/`.
+For a fresh installation from the archive, extract it separately. Clone the public profile and copy the contents of the extracted `profile` folder into the clone, including the hidden `.github` directory. Merge the directories so existing scripts and artwork remain intact. Keep the separate `source` directory outside the repository. For a static install, copy only `README.md`, `PROFILE.md` and `assets/grid/`.
 
 ```powershell
 git clone --branch arnab https://github.com/Arnab-apk/Arnab-apk.git profile-clone
@@ -23,7 +23,7 @@ Get-ChildItem -LiteralPath .\profile -Force | Copy-Item -Destination .\profile-c
 Set-Location .\profile-clone
 node --test scripts/grid.test.mjs
 node scripts/build.mjs --check
-git add README.md GRID-SETUP.md assets/grid scripts/*.mjs scripts/projects.json scripts/snapshot.json scripts/stack.json .github/workflows/refresh-grid.yml
+git add README.md PROFILE.md GRID-SETUP.md assets/grid scripts/*.mjs scripts/projects.json scripts/snapshot.json scripts/stack.json .github/workflows/refresh-grid.yml
 git diff --cached --stat
 git commit -m "Build contribution-grid profile with linked project cards"
 git push origin arnab
@@ -35,7 +35,9 @@ GitHub displays the root README of the public [Arnab-apk/Arnab-apk](https://gith
 
 | Path | Purpose |
 | --- | --- |
-| `README.md` | Generated Markdown, linked images, native contact links and a plain-text disclosure |
+| `README.md` | Animated panels and linked contact buttons |
+| `PROFILE.md` | Accessible text version with contact links, project details, release and commit |
+| `assets/grid/portfolio.svg`, `assets/grid/linkedin.svg`, `assets/grid/email.svg` and their `-small.svg` versions | Contact buttons |
 | `assets/grid/hero.png`, `assets/grid/hero-small.png` | Headers rendered from the supplied green grid avatar |
 | `assets/grid/hero.svg`, `assets/grid/hero-small.svg` | Self-contained animated headers with embedded PNG and a highlight that follows the name |
 | `assets/grid/stack.svg`, `assets/grid/stack-small.svg` | Labeled technology logos in eight or four columns |
@@ -46,7 +48,7 @@ GitHub displays the root README of the public [Arnab-apk/Arnab-apk](https://gith
 | `assets/grid/uma.svg`, `assets/grid/uma-small.svg` | Featured project |
 | `assets/grid/market-events.svg`, `assets/grid/shenron.svg`, `assets/grid/roomi.svg`, `assets/grid/model-studyplace.svg` | Individually linked project cards |
 | `assets/grid/<section>-motion.svg`, `assets/grid/<section>-motion-small.svg` | Animated counterparts for about, stack, stats, contributions, projects, uma and footer. The remaining four project cards each have a desktop motion SVG that scales to fit. |
-| `assets/grid/footer.svg`, `assets/grid/footer-small.svg` | Terminal link to the profile repository |
+| `assets/grid/footer.svg`, `assets/grid/footer-small.svg` | Link to the text version and supporting project links |
 | `scripts/sequence.mjs` | Shared timing, concentric portrait bands, seeded tile pattern, terminal and footer |
 | `scripts/build.mjs` | Contact links, Markdown, alt text and consistency checks |
 | `scripts/projects.json` | Project descriptions, repositories and stacks. Keep Uma first for the featured layout. |
@@ -73,16 +75,16 @@ Do not commit `node_modules`. If the identity changes, update the pixel glyphs i
 
 ## Motion and logos
 
-The portrait opens from the center. Scattered squares resolve into the name from left to right. The terminal prints each line, the repository bars drop into place, and the calendar fills by week. The project cards enter in sequence. The closing terminal links to this repository. Its progress bar is decorative. The displayed command reads the Git remote URL and never runs on a visitor’s device.
+The portrait opens from the center. Scattered squares resolve into the name from left to right. The terminal prints each line, the repository bars drop into place, and the calendar fills by week. The project cards enter in sequence. The footer links to the text version. Its green tiles are decorative.
 
 Each panel runs its own 14-second build and hold loop in an SVG image. Loading, scrolling and image caching can shift timing between panels. The logo highlights, cursor, route and equalizer have independent cycles. All motion is optional. The README selects a fully drawn static image when reduced motion is enabled or a client ignores picture sources. No scripts or external requests are embedded in the graphics.
 
-Reorder or remove tools in `scripts/stack.json` and run `node scripts/build.mjs`. Labels appear in the graphic, image alt text and plain-text disclosure. The selected paths come from [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0) under [CC0](https://github.com/simple-icons/simple-icons/blob/16.41.0/LICENSE.md). Logos identify the tools used. Trademarks belong to their owners. No icon service or runtime package is required.
+Reorder or remove tools in `scripts/stack.json` and run `node scripts/build.mjs`. Labels appear in the graphic, image alt text and text version. The selected paths come from [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0) under [CC0](https://github.com/simple-icons/simple-icons/blob/16.41.0/LICENSE.md). Logos identify the tools used. Trademarks belong to their owners. No icon service or runtime package is required.
 
 ## Data and refresh
 
 - [GitHub public repositories](https://api.github.com/users/Arnab-apk/repos?type=owner&per_page=100) are paginated and filtered to public, owned non-forks. The total covers all creation dates. The chart uses UTC creation quarters for the latest eight quarters, including the partial current one. Only repositories that still exist publicly count.
-- The language chart uses one primary language per classified non-fork. It omits null languages. Labels are counts and the grid approximates the distribution across 100 tiles. The full breakdown is in the text disclosure. This does not measure expertise or lines of code.
+- The language chart uses one primary language per classified non-fork. It omits null languages. Labels are counts and the grid approximates the distribution across 100 tiles. The full breakdown is in the text version. This does not measure expertise or lines of code.
 - The [public GitHub calendar](https://github.com/users/Arnab-apk/contributions) supplies daily levels and counts, including any anonymized activity GitHub chooses to show. The script checks contiguous dates, tooltip counts and the visible total. An active day has at least one contribution. A streak is consecutive active dates inside that window. Ties highlight the first run. The final day can be incomplete.
 - Run `node scripts/build.mjs --refresh` to fetch both sources, then `node scripts/build.mjs --check`. Compare the dates, totals, chart and links before committing. The calendar HTML is not a stable API. A failed request, changed markup or inconsistent count stops the refresh. GitHub keeps serving the last committed assets.
 - The optional workflow runs Monday at 01:43 UTC (07:13 IST), or from **Actions → Refresh profile grid → Run workflow** on the default branch. It requires Actions and permission for the built-in workflow token to push to that branch. No personal secret is needed. Repository rules may block bot pushes. In that case omit the workflow and use the local command and normal review process. Existing Pac-Man and art workflows are independent.
@@ -90,8 +92,8 @@ Reorder or remove tools in `scripts/stack.json` and run `node scripts/build.mjs`
 ## Visual checks
 
 1. Run `node --test scripts/grid.test.mjs` and `node scripts/build.mjs --check`. Check `git diff --check` before committing.
-2. Open the rendered README on a branch and inspect at a desktop width and around 390 px. Verify the avatar, all five cards, Portfolio, LinkedIn, Email, Uma release, Listen Along commit and the plain-text disclosure with a keyboard.
-3. Inspect light and dark themes. The panels deliberately stay dark. GitHub controls the surrounding background, image caching, margins and link colors. The app or renderer may fall back to desktop images if it ignores the picture media condition. Paired 410 px cards wrap when space runs out. SVG text width can vary by installed monospace font.
+2. Open the rendered README on a branch and inspect at a desktop width and around 390 px. Verify the avatar, all five cards, Portfolio, LinkedIn, Email, Uma release, Listen Along commit and the text version with a keyboard.
+3. Inspect light and dark themes. The panels deliberately stay dark. GitHub controls the surrounding background, image caching, margins and link colors. The app or renderer may fall back to desktop images if it ignores the picture media condition. Paired 422 px cards wrap when space runs out. SVG text width can vary by installed monospace font.
 4. The terminal and grid lettering are illustrations. There are no simulated commit IDs, interactive charts, embedded HTML widgets or scripts in images. Links wrap cards at the Markdown level. The native GitHub contribution graph below the profile is separate.
 
 The source text was checked against [the original profile revision](https://github.com/Arnab-apk/Arnab-apk/blob/14970e839a6b94634073c8f96e9cd374c56facd9/README.md) and the five repositories linked from it. Shenron is the profile's label for the repository that describes the Skippy collaborative IDE. The project cards preserve the profile author's descriptions of their own contributions.
