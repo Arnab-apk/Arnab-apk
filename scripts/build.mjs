@@ -5,6 +5,7 @@ import {refresh} from './data.mjs';
 import {about,bio,card,projectHeading} from './cards.mjs';
 import {stats,contributions,runs} from './charts.mjs';
 import {esc} from './draw.mjs';
+import {hero,stack,stackAlt} from './motion.mjs';
 
 const read = f=>readFileSync(f,'utf8').replaceAll('\r\n','\n');
 const projects = JSON.parse(read('scripts/projects.json'));
@@ -17,14 +18,27 @@ const release = gh+'Hopping_Guide/releases/latest';
 const listen = gh+'Roomi/commit/2654ba8961bbd50ceb17a0dbee845c0f1d1e5606';
 const contact = '[Portfolio](https://arnab-portfolio-gilt.vercel.app/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/arnab-mandal-00200131a/) &nbsp; · &nbsp; [Email](mailto:arnabmandal216@gmail.com)';
 const identity = 'Arnab Mandal · Computer Science and Engineering undergraduate at Academy of Technology · @Arnab-apk';
-const picture = (id,alt,ext='svg') =>
-  `<picture>
-  <source media="(max-width: 640px)" srcset="./${root}${id}-small.${ext}">
-  <img src="./${root}${id}.${ext}" width="100%" alt="${esc(alt)}">
-</picture>`;
+// Select motion in the outer document. Some clients don't pass the user's
+// reduced-motion setting into an SVG loaded through an image element.
+const animated=new Set(['stack','uma','roomi']);
+function picture(id,alt,width='100%') {
+  const mobile=id!=='roomi';
+  const ext=id==='hero'?'png':'svg';
+  const motion=id==='hero'?'':animated.has(id)?'-motion':null;
+  const parts=['<picture>'];
+  const source=(query,file)=>parts.push(`  <source media="${query}" srcset="./${root}${id}${file}">`);
+  const narrow='(max-width: 640px)', play='(prefers-reduced-motion: no-preference)';
+  if(mobile){
+    if(motion!==null) source(narrow+' and '+play,motion+'-small.svg');
+    source(narrow,'-small.'+ext);
+  }
+  if(motion!==null) source(play,motion+'.svg');
+  parts.push(`  <img src="./${root}${id}.${ext}" width="${width}" alt="${esc(alt)}">`,'</picture>');
+  return parts.join('\n');
+}
 const linked = (p,body)=>`<a href="${gh+p.repo}">${body}</a>`;
 const alt = p=>p.name+' — '+p.description+' '+p.stack.join(', ')+'. Open repository.';
-const pair = group => '<p align="center">\n'+group.map(p=>linked(p,
+const pair = group => '<p align="center">\n'+group.map(p=>linked(p,p.id==='roomi'?picture(p.id,alt(p),'410'):
   `<img src="./${root}${p.id}.svg" width="410" alt="${esc(alt(p))}">`)).join('\n')+'\n</p>';
 const {best,active}=runs(d);
 const languages = Object.entries(d.languages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ');
@@ -37,8 +51,9 @@ const details=projects.map(p=>{
 }).join('\n\n');
 const md=[
   '<!-- Edit scripts/projects.json and scripts/build.mjs, then run node scripts/build.mjs -->',
-  picture('hero',identity,'png'), contact,
+  picture('hero',identity), contact,
   picture('about',bio.map(([k,v])=>k+' — '+v).join(' ')),
+  picture('stack',stackAlt),
   picture('stats',statsAlt), picture('contributions',calendarAlt),
   picture('projects','Selected projects. Each card opens its repository.'),
   linked(projects[0],picture('uma',alt(projects[0]))),
@@ -47,7 +62,7 @@ const md=[
   '<details>\n<summary>Profile and project links in plain text</summary>',
   '## Arnab Mandal',
   'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
-  contact, details,
+  contact, stackAlt, details,
   '### GitHub activity',
   statsAlt+'\n\n'+calendarAlt+'\n\n[Repositories](https://github.com/Arnab-apk?tab=repositories) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
   '</details>'
@@ -63,17 +78,30 @@ assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
 for (const small of [false,true]) {
   const suffix = small?'-small':'';
   for(const [name,body] of Object.entries({
-    about:about(small),stats:stats(d,small),contributions:contributions(d,small),
+    about:about(small),stack:stack(small),stats:stats(d,small),contributions:contributions(d,small),
     projects:projectHeading(small),uma:card(projects[0],!small)
   })) files.set(root+name+suffix+'.svg',body);
   const png=readFileSync(root+'hero'+suffix+'.png');
   assert.equal(png.subarray(1,4).toString(),'PNG');
   assert.equal(png.readUInt32BE(16),small?840:1760);
+  files.set(root+'hero'+suffix+'.svg',hero(png,small,identity));
 }
 for(const p of projects.slice(1)) files.set(root+p.id+'.svg',card(p));
+for(const id of animated) {
+  for(const suffix of id==='roomi'?['']:['','-small']){
+    const key=root+id+suffix+'.svg';
+    const art=files.get(key);
+    files.set(root+id+'-motion'+suffix+'.svg',art);
+    files.set(key,art.replace(/<style>[\s\S]*?<\/style>/g,'').replace(/ style="animation-delay:[^"]*"/g,''));
+  }
+}
 for(const [_,src] of md.matchAll(/(?:src|srcset)="\.\/([^"]+)"/g))
   assert(files.has(src)||src.endsWith('.png'),src);
-for(const svg of files.values()) assert(!/<script|foreignObject|href=|NaN|undefined|<style/i.test(svg));
+for(const svg of files.values()) {
+  const markup=svg.replace(/xlink:href="(?:data:image\/png;base64,[A-Za-z0-9+/=]+|#frame|#active)"/g,'');
+  assert(!/<script|foreignObject|href=|NaN|undefined|@import|url\(|\son\w+=/i.test(markup));
+  if(markup.includes('<style>')) assert(markup.includes('prefers-reduced-motion: no-preference'));
+}
 files.set(snapshot,JSON.stringify(d,null,2)+'\n');
 files.set('README.md',md);
 mkdirSync(root,{recursive:true});

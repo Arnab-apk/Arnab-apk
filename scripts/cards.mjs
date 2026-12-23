@@ -1,4 +1,5 @@
 import {svg,rect,txt,path,repeat,shift,heading,greens,green,white,muted,panel,border} from './draw.mjs';
+import {motion} from './motion.mjs';
 
 export const bio=[
   ['me','I like building software people can use together.'],
@@ -35,22 +36,38 @@ export function projectHeading(small) {
 }
 const book=path('M2 2 Q2 0 4 0 H15 V17 H4 Q2 17 2 20 Z M2 20 H15 M5 2 V14');
 function motif(id) {
+  if(id==='uma') return route(true);
+  if(id==='roomi') {
+    const bars=[3,4,5,2,4];
+    return motion(`
+      @keyframes level {0%,100%{transform:scaleY(.45)} 20%{transform:scaleY(1)} 55%{transform:scaleY(.6)} 78%{transform:scaleY(.85)}}
+      .bar{animation:level 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+    `)+repeat(5,x=>'<g class="bar" style="animation-delay:-'+x*470+'ms">'+
+      repeat(bars[x],y=>rect(7*x,28-7*y,5.6,5.6,greens[Math.min(4,y+2)],1))+'</g>');
+  }
   const icons={
-    uma:['00111','00101','11101','10001','11000'],
     'market-events':['00001','00011','01011','01111','11111'],
     shenron:['00000','01010','10001','01010','00000'],
-    roomi:['00100','10100','11101','11111','11111'],
     'model-studyplace':['01110','11011','10101','11011','01110']
   };
   return repeat(25,i=>rect(i%5*7,Math.floor(i/5)*7,5.6,5.6,greens[icons[id][Math.floor(i/5)][i%5]==='1'?2+((i*7)%3):0],1));
 }
-function route() {
+function route(compact=false) {
   // Abstract route between three waypoints, not map data.
-  const points=[[1,9],[2,9],[3,9],[4,9],[4,8],[4,7],[4,6],[4,5],[5,5],[6,5],[7,5],[8,5],[9,5],[9,6],[9,7],[10,7],[11,7],[12,7],[13,7],[13,6],[13,5],[13,4],[13,3],[13,2],[14,2],[15,2],[16,2]];
-  let b=repeat(18*12,i=>rect(i%18*10,Math.floor(i/18)*10,8,8,greens[(i*19%17===1)?1:0],1.5));
+  const points=compact?[[0,4],[0,3],[0,2],[1,2],[2,2],[2,1],[2,0],[3,0],[4,0],[4,1],[4,2]]
+    :[[1,9],[2,9],[3,9],[4,9],[4,8],[4,7],[4,6],[4,5],[5,5],[6,5],[7,5],[8,5],[9,5],[9,6],[9,7],[10,7],[11,7],[12,7],[13,7],[13,6],[13,5],[13,4],[13,3],[13,2],[14,2],[15,2],[16,2]];
+  const cols=compact?5:18;
+  let b=repeat(cols*(compact?5:12),i=>rect(i%cols*10,Math.floor(i/cols)*10,8,8,greens[(i*19%17===1)?1:0],1.5));
   points.forEach(([x,y],i)=>{b+=rect(10*x,10*y,8,8,greens[2+Math.floor(i/10)],1.5);});
-  for(const [x,y] of [points[0],points[10],points.at(-1)]) b+=rect(10*x-2,10*y-2,12,12,green,2,white);
-  return b;
+  for(const [x,y] of [points[0],points[compact?4:10],points.at(-1)]) b+=rect(10*x-2,10*y-2,12,12,green,2,white);
+  b+=motion(`
+    @keyframes visit {0%,16%,100%{opacity:0} 3%{opacity:1}}
+    .step{animation:visit 6s ease-out infinite}
+  `);
+  points.forEach(([x,y],i)=>{
+    b+='<g class="step" opacity="0" style="animation-delay:'+i*(compact?360:150)+'ms">'+rect(x*10,y*10,8,8,'#e8ffde',1.5)+'</g>';
+  });
+  return compact?'<g transform="scale(.7)">'+b+'</g>':b;
 }
 export function card(p,wide=false) {
   const w=wide?880:420;

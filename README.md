@@ -2,7 +2,9 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcset="./assets/grid/hero-small.svg">
   <source media="(max-width: 640px)" srcset="./assets/grid/hero-small.png">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/hero.svg">
   <img src="./assets/grid/hero.png" width="100%" alt="Arnab Mandal · Computer Science and Engineering undergraduate at Academy of Technology · @Arnab-apk">
 </picture>
 </p>
@@ -13,6 +15,15 @@
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/grid/about-small.svg">
   <img src="./assets/grid/about.svg" width="100%" alt="me — I like building software people can use together. uma — Plan a walk through Kolkata with friends. roomi — Listen to the same song miles apart.">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcset="./assets/grid/stack-motion-small.svg">
+  <source media="(max-width: 640px)" srcset="./assets/grid/stack-small.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/stack-motion.svg">
+  <img src="./assets/grid/stack.svg" width="100%" alt="Tech stack · Python, TypeScript, JavaScript, Dart, React, Next.js, Flutter, Unity, FastAPI, Node.js, Socket.IO, PostgreSQL, Firebase, Docker, Git, Linux.">
 </picture>
 </p>
 
@@ -39,7 +50,9 @@
 
 <p align="center">
 <a href="https://github.com/Arnab-apk/Hopping_Guide"><picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcset="./assets/grid/uma-motion-small.svg">
   <source media="(max-width: 640px)" srcset="./assets/grid/uma-small.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/uma-motion.svg">
   <img src="./assets/grid/uma.svg" width="100%" alt="Uma — I built the map and route planner for visiting Durga Puja pandals across Kolkata. The routing engine uses exact Held–Karp optimisation for up to 12 stops and a nearest-neighbour / 2-opt heuristic for larger itineraries. Flutter, Dart, Firebase. Open repository.">
 </picture></a>
 </p>
@@ -50,7 +63,10 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Arnab-apk/Roomi"><img src="./assets/grid/roomi.svg" width="410" alt="Roomi — I added Listen Along so guests can play the host’s YouTube track in sync on their own devices. Next.js, TypeScript, Socket.IO. Open repository."></a>
+<a href="https://github.com/Arnab-apk/Roomi"><picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/roomi-motion.svg">
+  <img src="./assets/grid/roomi.svg" width="410" alt="Roomi — I added Listen Along so guests can play the host’s YouTube track in sync on their own devices. Next.js, TypeScript, Socket.IO. Open repository.">
+</picture></a>
 <a href="https://github.com/Arnab-apk/Model-StudyPlace"><img src="./assets/grid/model-studyplace.svg" width="410" alt="Model StudyPlace — I built a 3D viewer and a chat panel for exploring models like a jet engine and a DNA double helix. JavaScript, &lt;model-viewer&gt;, Gemini API. Open repository."></a>
 </p>
 
@@ -64,6 +80,8 @@
 I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.
 
 [Portfolio](https://arnab-portfolio-gilt.vercel.app/) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/arnab-mandal-00200131a/) &nbsp; · &nbsp; [Email](mailto:arnabmandal216@gmail.com)
+
+Tech stack · Python, TypeScript, JavaScript, Dart, React, Next.js, Flutter, Unity, FastAPI, Node.js, Socket.IO, PostgreSQL, Firebase, Docker, Git, Linux.
 
 ### [Uma](https://github.com/Arnab-apk/Hopping_Guide) · [Latest release](https://github.com/Arnab-apk/Hopping_Guide/releases/latest)
 

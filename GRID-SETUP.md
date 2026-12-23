@@ -23,7 +23,7 @@ Get-ChildItem -LiteralPath .\profile -Force | Copy-Item -Destination .\profile-c
 Set-Location .\profile-clone
 node --test scripts/grid.test.mjs
 node scripts/build.mjs --check
-git add README.md GRID-SETUP.md assets/grid scripts/*.mjs scripts/projects.json scripts/snapshot.json .github/workflows/refresh-grid.yml
+git add README.md GRID-SETUP.md assets/grid scripts/*.mjs scripts/projects.json scripts/snapshot.json scripts/stack.json .github/workflows/refresh-grid.yml
 git diff --cached --stat
 git commit -m "Build contribution-grid profile with linked project cards"
 git push origin arnab
@@ -37,17 +37,21 @@ GitHub displays the root README of the public [Arnab-apk/Arnab-apk](https://gith
 | --- | --- |
 | `README.md` | Generated Markdown, linked images, native contact links and a plain-text disclosure |
 | `assets/grid/hero.png`, `assets/grid/hero-small.png` | Headers rendered from the supplied green grid avatar |
+| `assets/grid/hero.svg`, `assets/grid/hero-small.svg` | Self-contained animated headers with embedded PNG and a highlight that follows the name |
+| `assets/grid/stack.svg`, `assets/grid/stack-small.svg` | Labeled technology logos in eight or four columns |
 | `assets/grid/about.svg`, `assets/grid/about-small.svg` | About panel |
 | `assets/grid/stats.svg`, `assets/grid/stats-small.svg` | Repository and primary language charts |
 | `assets/grid/contributions.svg`, `assets/grid/contributions-small.svg` | Calendar and summary |
 | `assets/grid/projects.svg`, `assets/grid/projects-small.svg` | Project heading |
 | `assets/grid/uma.svg`, `assets/grid/uma-small.svg` | Featured project |
 | `assets/grid/market-events.svg`, `assets/grid/shenron.svg`, `assets/grid/roomi.svg`, `assets/grid/model-studyplace.svg` | Individually linked project cards |
+| `assets/grid/stack-motion.svg`, `assets/grid/stack-motion-small.svg`, `assets/grid/uma-motion.svg`, `assets/grid/uma-motion-small.svg`, `assets/grid/roomi-motion.svg` | Motion variants selected by the README only when permitted |
 | `scripts/build.mjs` | Contact links, Markdown, alt text and consistency checks |
 | `scripts/projects.json` | Project descriptions, repositories and stacks. Keep Uma first for the featured layout. |
 | `scripts/cards.mjs`, `scripts/draw.mjs` | About copy, line wrapping, icons, SVG shapes and palette |
 | `scripts/data.mjs`, `scripts/snapshot.json`, `scripts/charts.mjs` | Public data loader, saved aggregates and chart renderer |
-| `scripts/hero.mjs` | Optional header renderer |
+| `scripts/hero.mjs`, `scripts/letters.mjs` | Optional header renderer and shared pixel alphabet |
+| `scripts/motion.mjs`, `scripts/stack.json` | SVG animation and local logo paths |
 | `scripts/grid.test.mjs` | Offline tests for filtering, calendar validation, streaks and link coverage |
 | `.github/workflows/refresh-grid.yml` | Optional weekly refresh and manual dispatch |
 | `GRID-SETUP.md` | This guide |
@@ -59,10 +63,17 @@ The two ready-to-use PNGs contain the portrait. To recreate them, place the supp
 ```powershell
 npm install --no-save --no-package-lock @resvg/resvg-js@2.6.2
 node scripts/hero.mjs ../source/avatar.png
+node scripts/build.mjs
 node scripts/build.mjs --check
 ```
 
 Do not commit `node_modules`. If the identity changes, update the image text in `scripts/hero.mjs` and its text equivalents in `scripts/build.mjs`.
+
+## Motion and logos
+
+The header highlights the name in a wave. A cursor pulses beside the prompt, a green border moves between tools, a light follows Uma’s route and Roomi has a moving equalizer. They run inside local SVG images with CSS and never modify the activity data. The browser must allow motion. With reduced motion enabled the header uses a PNG and the remaining artwork stays still. Some GitHub clients may display static previews.
+
+Reorder or remove tools in `scripts/stack.json` and run `node scripts/build.mjs`. Labels appear in the graphic, image alt text and plain-text disclosure. The selected paths come from [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0) under [CC0](https://github.com/simple-icons/simple-icons/blob/16.41.0/LICENSE.md). Logos identify the tools used. Trademarks belong to their owners. No icon service or runtime package is required.
 
 ## Data and refresh
 

@@ -39,5 +39,29 @@ test('contact links and all repositories have visible links and text equivalents
   }
   assert(md.includes('[Portfolio](') && md.includes('[LinkedIn](') && md.includes('[Email](mailto:'));
   assert(md.includes('/releases/latest)') && md.includes('/Roomi/commit/'));
-  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,10);
+  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,11);
+});
+test('every logo has a label in both layouts and in the text version',()=>{
+  const tools=JSON.parse(readFileSync('scripts/stack.json','utf8'));
+  const md=readFileSync('README.md','utf8');
+  assert.equal(new Set(tools.map(t=>t.slug)).size,tools.length);
+  for(const suffix of ['','-small']){
+    const svg=readFileSync('assets/grid/stack'+suffix+'.svg','utf8');
+    for(const t of tools){
+      assert(svg.includes('>'+t.name+'</text>') && svg.includes('d="'+t.path+'"'));
+      assert(md.split('<details>')[1].includes(t.name));
+    }
+  }
+});
+test('motion opts in and the header has a PNG fallback',()=>{
+  const md=readFileSync('README.md','utf8');
+  for(const id of ['hero','hero-small','stack-motion','stack-motion-small','uma-motion','uma-motion-small','roomi-motion']){
+    const svg=readFileSync('assets/grid/'+id+'.svg','utf8');
+    assert(svg.includes('@media (prefers-reduced-motion: no-preference)') && svg.includes('@keyframes'),id);
+    assert.doesNotMatch(svg,/<script|<foreignObject|@import|url\(|href="https?:/i);
+    const fallback=id.startsWith('hero')?id+'.png':id.replace('-motion','')+'.svg';
+    assert(md.includes('/'+fallback));
+    assert(md.includes('no-preference)" srcset="./assets/grid/'+id+'.svg"'));
+    if(fallback.endsWith('.svg')) assert(!readFileSync('assets/grid/'+fallback,'utf8').includes('@keyframes'));
+  }
 });

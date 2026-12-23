@@ -6,16 +6,10 @@ import {svg,rect,txt,path,repeat,shift,greens,green,white,muted,panel,legend} fr
 
 const avatar=readFileSync(process.argv[2]).toString('base64');
 const portrait=(x,y,w)=>`<image x="${x}" y="${y}" width="${w}" height="${w}" xlink:href="data:image/png;base64,${avatar}"/>`;
-const glyphs={
-  A:[14,17,17,31,17,17,17],r:[0,0,22,25,16,16,16],n:[0,0,30,17,17,17,17],
-  a:[0,0,14,1,15,17,15],b:[16,16,30,17,17,17,30],M:[17,27,21,21,17,17,17],
-  d:[1,1,15,17,17,17,15],l:[12,4,4,4,4,4,14],' ':[0,0,0,0,0,0,0]
-};
+import {lit} from './letters.mjs';
 function letters(x,y,pitch) {
-  const name='Arnab Mandal';
   return shift(x,y,repeat(7,row=>repeat(73,col=>{
-    const k=col-1, code=glyphs[name[Math.floor(k/6)]]?.[row]||0;
-    const on=k>=0 && k%6<5 && (code & (16 >> (k%6)));
+    const on=lit(row,col);
     const color=on?['#39d353','#49df5b','#38d454','#30c94e','#42da59'][(row*7+col*3)%5]:greens[0];
     return rect(+(col*pitch).toFixed(2),+(row*pitch).toFixed(2),pitch*.82,pitch*.82,color,pitch*.2);
   })));
