@@ -1,6 +1,6 @@
 # Arnab Mandal · Profile grid
 
-The complete profile renders from `README.md`, `PROFILE.md` and `assets/grid/`. The included charts are dated snapshots. No server, client script, external image host, paid service or personal token is required. All commands below run from the repository root with Node.js 22 or 24.
+The complete profile renders from `README.md`, `PROFILE.md`, `REPOSITORIES.md` and `assets/grid/`. The included charts are dated snapshots. No server, client script, external image host, paid service or personal token is required. All commands below run from the repository root with Node.js 22 or 24.
 
 ## Publish or install
 
@@ -15,7 +15,7 @@ node scripts/build.mjs --check
 git push origin arnab
 ```
 
-For a fresh installation from the archive, extract it separately. Clone the public profile and copy the contents of the extracted `profile` folder into the clone, including the hidden `.github` directory. Merge the directories so existing scripts and artwork remain intact. Keep the separate `source` directory outside the repository. For a static install, copy only `README.md`, `PROFILE.md` and `assets/grid/`.
+For a fresh installation from the archive, extract it separately. Clone the public profile and copy the contents of the extracted `profile` folder into the clone, including the hidden `.github` directory. Merge the directories so existing scripts and artwork remain intact. Keep the separate `source` directory outside the repository. For a static install, copy only `README.md`, `PROFILE.md`, `REPOSITORIES.md` and `assets/grid/`.
 
 ```powershell
 git clone --branch arnab https://github.com/Arnab-apk/Arnab-apk.git profile-clone
@@ -23,7 +23,7 @@ Get-ChildItem -LiteralPath .\profile -Force | Copy-Item -Destination .\profile-c
 Set-Location .\profile-clone
 node --test scripts/grid.test.mjs
 node scripts/build.mjs --check
-git add README.md PROFILE.md GRID-SETUP.md assets/grid scripts/*.mjs scripts/projects.json scripts/snapshot.json scripts/stack.json .github/workflows/refresh-grid.yml
+git add README.md PROFILE.md REPOSITORIES.md GRID-SETUP.md assets/grid scripts/*.mjs scripts/projects.json scripts/forks.json scripts/snapshot.json scripts/stack.json .github/workflows/refresh-grid.yml
 git diff --cached --stat
 git commit -m "Build contribution-grid profile with linked project cards"
 git push origin arnab
@@ -52,6 +52,7 @@ GitHub displays the root README of the public [Arnab-apk/Arnab-apk](https://gith
 | `scripts/sequence.mjs` | Shared timing, concentric portrait bands, seeded tile pattern, terminal and footer |
 | `scripts/build.mjs` | Contact links, Markdown, alt text and consistency checks |
 | `scripts/projects.json` | Project descriptions, repositories and stacks. Keep Uma first for the featured layout. |
+| `scripts/forks.json` | Curated forks grouped by use. Each card opens the fork. The catalog heading opens the longer project ideas and upstream links in `PROFILE.md`. |
 | `scripts/cards.mjs`, `scripts/draw.mjs` | About copy, line wrapping, icons, SVG shapes and palette |
 | `scripts/data.mjs`, `scripts/snapshot.json`, `scripts/charts.mjs` | Public data loader, saved aggregates and chart renderer |
 | `scripts/hero.mjs`, `scripts/letters.mjs` | Optional header renderer and shared pixel alphabet |
@@ -72,6 +73,12 @@ node scripts/build.mjs --check
 ```
 
 Do not commit `node_modules`. If the identity changes, update the pixel glyphs in `scripts/letters.mjs`, the image text in `scripts/hero.mjs` and its text equivalents in `scripts/build.mjs`.
+
+## Fork catalog
+
+Choose a public fork from the **Forks** section of `REPOSITORIES.md`. In `scripts/forks.json`, use the exact repository name for `repo` and the original project's owner and repository for `upstream`. Keep `use` within two lines of 40 characters each. Put the longer example in `idea`. The order in the file determines the card pairs. The weekly directory refresh lists all forks and leaves these selections intact.
+
+Run `node scripts/build.mjs` followed by `node --test scripts/grid.test.mjs` to check the cards against the public directory. If you remove or rename a fork, remove its old `assets/grid/fork-<lowercase repo>.svg` too.
 
 ## Motion and logos
 

@@ -2,7 +2,7 @@
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {refresh} from './data.mjs';
-import {about,bio,card,projectHeading,contactButton} from './cards.mjs';
+import {about,bio,card,projectHeading,contactButton,forkHeading,forkSection,forkCard} from './cards.mjs';
 import {stats,contributions,runs} from './charts.mjs';
 import {esc} from './draw.mjs';
 import {stack,stackAlt} from './motion.mjs';
@@ -10,6 +10,8 @@ import {hero,footer} from './sequence.mjs';
 
 const read = f=>readFileSync(f,'utf8').replaceAll('\r\n','\n');
 const projects = JSON.parse(read('scripts/projects.json'));
+const groups = JSON.parse(read('scripts/forks.json'));
+const forks = groups.flatMap(g=>g.items);
 const snapshot = 'scripts/snapshot.json';
 const d = process.argv.includes('--refresh') ? await refresh() : JSON.parse(read(snapshot));
 const files = new Map();
@@ -31,9 +33,10 @@ const buttons = contacts.map(([label,url],i)=>{
 const identity = 'Arnab Mandal · Computer Science and Engineering undergraduate at Academy of Technology · @Arnab-apk';
 // Select motion in the outer document. Some clients don't pass the user's
 // reduced-motion setting into an SVG loaded through an image element.
-const wide=new Set(['hero','about','stack','stats','contributions','projects','uma','footer']);
+const wide=new Set(['hero','about','stack','stats','contributions','projects','uma','forks','footer']);
 const animated=new Set([...wide,...projects.map(p=>p.id)]);
 animated.delete('hero');
+for(const group of groups) wide.add('forks-'+group.id);
 function picture(id,alt,width='100%') {
   const mobile=wide.has(id);
   const ext=id==='hero'?'png':'svg';
@@ -52,7 +55,29 @@ function picture(id,alt,width='100%') {
 }
 const linked = (p,body)=>`<a href="${gh+p.repo}">${body}</a>`;
 const alt = p=>p.name+' — '+p.description+' '+p.stack.join(', ')+'. Open repository.';
-const pair = group => '<p align="center">\n'+group.map(p=>linked(p,picture(p.id,alt(p),'420'))).join('')+'\n</p>';
+const pair = (group,render=p=>picture(p.id,alt(p),'420')) =>
+  '<p align="center">\n'+group.map(p=>linked(p,render(p))).join('')+'\n</p>';
+const forkId = item=>'fork-'+item.repo.toLowerCase();
+const catalog = ['<a href="./PROFILE.md#fork-catalog">'+picture('forks',
+  'Fork catalog · '+forks.length+' picks. Open project ideas and upstream links.')+'</a>'];
+const notes = ['## Fork catalog',
+  'I keep these forks for future projects. Each name opens my copy. The upstream link leads to the original project.',
+  [...groups.map(g=>'['+g.title+'](#'+g.title.toLowerCase().replaceAll(' ','-')+')'),
+    '[All public forks](./REPOSITORIES.md#forks)'].join(' · ')];
+for(const [index,group] of groups.entries()) {
+  const id='forks-'+group.id;
+  for(const small of [false,true])
+    files.set(root+id+(small?'-small':'')+'.svg',forkSection(group.title,index,groups.length,small));
+  catalog.push(picture(id,group.title));
+  notes.push('### '+group.title);
+  for(const item of group.items){
+    files.set(root+forkId(item)+'.svg',forkCard(item));
+    notes.push('**['+item.name+']('+gh+item.repo+')** · [Upstream · '+item.upstream.split('/')[0]+'](https://github.com/'+item.upstream+')\n\n'+
+      item.use+'\n\n**Project idea** · '+item.idea);
+  }
+  for(let i=0;i<group.items.length;i+=2)
+    catalog.push(pair(group.items.slice(i,i+2),p=>picture(forkId(p),p.name+' — '+p.use+' Open fork.','420')));
+}
 const {best,active}=runs(d);
 const languages = Object.entries(d.languages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ');
 const statsAlt=d.count+' public non-fork repositories on '+d.asOf+'. Primary language counts: '+languages+'.';
@@ -63,7 +88,7 @@ const details=projects.map(p=>{
   return '### ['+p.name+']('+gh+p.repo+')'+extra+'\n\n'+body+'\n\n'+p.stack.map(s=>'`'+s+'`').join(' ');
 }).join('\n\n');
 const md=[
-  '<!-- Edit scripts/projects.json and scripts/build.mjs, then run node scripts/build.mjs -->',
+  '<!-- Edit scripts/projects.json, scripts/forks.json and scripts/build.mjs, then run node scripts/build.mjs -->',
   picture('hero',identity), buttons,
   picture('about',bio.map(([k,v])=>k+' — '+v).join(' ')),
   picture('stack',stackAlt),
@@ -71,6 +96,7 @@ const md=[
   picture('projects','Selected projects. Each card opens its repository.'),
   linked(projects[0],picture('uma',alt(projects[0]))),
   pair(projects.slice(1,3)), pair(projects.slice(3,5)),
+  ...catalog,
   '<a href="./PROFILE.md">'+picture('footer','Text version and project links, including the Uma release and Listen Along commit')+'</a>'
 ].map(block=>block.startsWith('<picture>') || block.startsWith('<a href=') ?
   '<p align="center">\n'+block+'\n</p>' : block).join('\n\n')+'\n';
@@ -78,6 +104,7 @@ const plain=[
   '# Arnab Mandal',
   'I study Computer Science and Engineering at **Academy of Technology**. I like building software people can use together, from planning a walk through Kolkata to listening to the same song miles apart.',
   contact, stackAlt, '## Selected projects',details,
+  ...notes,
   '## GitHub activity',
   statsAlt+'\n\n'+calendarAlt+'\n\n[Repository directory](./REPOSITORIES.md) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)',
   '[Back to the profile](https://github.com/Arnab-apk)'
@@ -93,7 +120,7 @@ for (const small of [false,true]) {
   const suffix = small?'-small':'';
   for(const [name,body] of Object.entries({
     about:about(small),stack:stack(small),stats:stats(d,small),contributions:contributions(d,small),
-    projects:projectHeading(small),uma:card(projects[0],!small),footer:footer(small)
+    projects:projectHeading(small),uma:card(projects[0],!small),forks:forkHeading(forks.length,small),footer:footer(small)
   })) files.set(root+name+suffix+'.svg',body);
   const png=readFileSync(root+'hero'+suffix+'.png');
   assert.equal(png.subarray(1,4).toString(),'PNG');

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="432" height="108" viewBox="0 0 432 108" role="img">
+<title>LLM Course</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<g transform="translate(6 4)"><rect x="0.5" y="0.5" width="419" height="99" rx="12" fill="#09150e" stroke="#193523"/><g transform="translate(21 17)"><path d="M3 4 V8 Q3 11 10 11 T17 8 V4 M10 11 V17" fill="none" stroke="#26a647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="0" y="0" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="14" y="0" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="7" y="15" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/></g>
+<text x="53" y="33" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">LLM Course</text>
+<path d="M385 33 l11 -11 m-10 0 h10 v10" fill="none" stroke="#41d95a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="21" y="60" fill="#a4c6b0" font-size="14.6" font-weight="400" text-anchor="start">Study fine-tuning and quantisation</text>
+<text x="21" y="80" fill="#a4c6b0" font-size="14.6" font-weight="400" text-anchor="start">through guided notebooks.</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="67" viewBox="0 0 880 67" role="img">
+<title>Fork catalog · 16 picks · Project ideas</title>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<rect x="0.5" y="0.5" width="879" height="66" rx="12" fill="#09150e" stroke="#193523"/><style>@media (prefers-reduced-motion: no-preference){
+  .line,.tile,.drop,.type,.branch,.copy{animation:appear 14s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+  @keyframes appear {0%{opacity:0;transform:translateY(4px)} 3%,90%{opacity:1;transform:none} 93%,100%{opacity:0}}
+  .tile{animation-name:pop}
+  @keyframes pop {0%{opacity:0;transform:scale(.05)} 1.7%{opacity:1;transform:scale(1.08)} 2.6%,90%{opacity:1;transform:none} 93%,100%{opacity:0;transform:scale(.05)}}
+  .drop{animation-name:fall}
+  @keyframes fall {0%{opacity:0;transform:translateY(-46px)} 2.7%{opacity:1;transform:translateY(2px)} 3.7%,90%{opacity:1;transform:none} 93%,100%{opacity:0;transform:translateY(6px)}}
+  .branch{animation-name:grow;transform-origin:top}
+  @keyframes grow {0%{transform:scaleY(0)} 4%,90%{transform:scaleY(1)} 93%,100%{transform:scaleY(0)}}
+  .type{animation-name:type;animation-timing-function:steps(20,end)}
+  @keyframes type {0%,94%,100%{clip-path:inset(0 100% 0 0)} 7%,93%{clip-path:inset(0 0 0 0)}}
+  .copy{animation-name:read}
+  @keyframes read {0%{opacity:.24;transform:translateY(4px)} 3%,94%{opacity:1;transform:none} 97%,100%{opacity:.24}}
+}</style>
+<g transform="translate(0 3)"><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">Fork catalog</text>
+<text x="196.44" y="37" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">16 picks</text>
+</g>
+<g class="tile" style="animation-delay:180ms"><rect x="296" y="29" width="9" height="9" rx="1.5" fill="#12251a" stroke="none"/></g>
+<g class="tile" style="animation-delay:240ms"><rect x="308" y="29" width="9" height="9" rx="1.5" fill="#12251a" stroke="none"/></g>
+<g class="tile" style="animation-delay:300ms"><rect x="320" y="29" width="9" height="9" rx="1.5" fill="#12251a" stroke="none"/></g>
+<g class="tile" style="animation-delay:360ms"><rect x="332" y="29" width="9" height="9" rx="1.5" fill="#12251a" stroke="none"/></g>
+<g class="tile" style="animation-delay:420ms"><rect x="344" y="29" width="9" height="9" rx="1.5" fill="#12251a" stroke="none"/></g>
+<g class="tile" style="animation-delay:480ms"><rect x="356" y="29" width="9" height="9" rx="1.5" fill="#0e492c" stroke="none"/></g>
+<g class="tile" style="animation-delay:540ms"><rect x="368" y="29" width="9" height="9" rx="1.5" fill="#0e492c" stroke="none"/></g>
+<g class="tile" style="animation-delay:600ms"><rect x="380" y="29" width="9" height="9" rx="1.5" fill="#0e492c" stroke="none"/></g>
+<g class="tile" style="animation-delay:660ms"><rect x="392" y="29" width="9" height="9" rx="1.5" fill="#0e492c" stroke="none"/></g>
+<g class="tile" style="animation-delay:720ms"><rect x="404" y="29" width="9" height="9" rx="1.5" fill="#0e492c" stroke="none"/></g>
+<g class="tile" style="animation-delay:780ms"><rect x="416" y="29" width="9" height="9" rx="1.5" fill="#007538" stroke="none"/></g>
+<g class="tile" style="animation-delay:840ms"><rect x="428" y="29" width="9" height="9" rx="1.5" fill="#007538" stroke="none"/></g>
+<g class="tile" style="animation-delay:900ms"><rect x="440" y="29" width="9" height="9" rx="1.5" fill="#007538" stroke="none"/></g>
+<g class="tile" style="animation-delay:960ms"><rect x="452" y="29" width="9" height="9" rx="1.5" fill="#007538" stroke="none"/></g>
+<g class="tile" style="animation-delay:1020ms"><rect x="464" y="29" width="9" height="9" rx="1.5" fill="#007538" stroke="none"/></g>
+<g class="tile" style="animation-delay:1080ms"><rect x="476" y="29" width="9" height="9" rx="1.5" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:1140ms"><rect x="488" y="29" width="9" height="9" rx="1.5" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:1200ms"><rect x="500" y="29" width="9" height="9" rx="1.5" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:1260ms"><rect x="512" y="29" width="9" height="9" rx="1.5" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:1320ms"><rect x="524" y="29" width="9" height="9" rx="1.5" fill="#26a647" stroke="none"/></g>
+<g class="tile" style="animation-delay:1380ms"><rect x="536" y="29" width="9" height="9" rx="1.5" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:1440ms"><rect x="548" y="29" width="9" height="9" rx="1.5" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:1500ms"><rect x="560" y="29" width="9" height="9" rx="1.5" fill="#41d95a" stroke="none"/></g>
+<g class="tile" style="animation-delay:1560ms"><rect x="572" y="29" width="9" height="9" rx="1.5" fill="#41d95a" stroke="none"/></g>
+<text x="829" y="39" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">Project ideas</text>
+<g class="line" style="animation-delay:450ms"><g transform="translate(841 26)"><path d="M1 13 L13 1 M2 1 H13 V12" fill="none" stroke="#41d95a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</g>
+</svg>

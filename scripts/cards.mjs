@@ -53,6 +53,38 @@ export function projectHeading(small) {
   b+=repeat(n,i=>cue('tile',200+i*1450/n,rect(w-24-12*n+i*12,29,9,9,greens[Math.floor(i*5/n)],1.5)));
   return svg(w,67,'Selected projects',b);
 }
+
+export function forkHeading(count,small) {
+  const w=small?420:880;
+  const label=count+' picks';
+  let b=panel(w,67)+timing+shift(0,3,heading('Fork catalog',label));
+  if(!small) b+=repeat(24,i=>cue('tile',180+i*60,rect(296+i*12,29,9,9,greens[Math.floor(i/5)],1.5)));
+  b+=txt(w-51,39,'Project ideas',small?14:15,white,true,'end');
+  b+=cue('line',450,shift(w-39,26,path('M1 13 L13 1 M2 1 H13 V12',green,1.8)));
+  return svg(w,67,'Fork catalog · '+label+' · Project ideas',b);
+}
+
+export function forkSection(title,index,total,small) {
+  const w=small?420:880;
+  const number=String(index+1).padStart(2,'0');
+  const x=w-22-total*16;
+  const body=panel(w,46)+txt(22,29,number,15,green,true)+txt(57,29,title,16,white,true)+
+    repeat(total,i=>rect(x+i*16,18,10,10,i===index?green:greens[1]));
+  return svg(w,46,title,body);
+}
+
+export function forkCard(item) {
+  const lines=wrap(item.use,40);
+  if(lines.length>2 || lines.some(s=>s.length>40) || item.name.length>29)
+    throw Error('Fork card overflow: '+item.name);
+  const icon=path('M3 4 V8 Q3 11 10 11 T17 8 V4 M10 11 V17',greens[3],2)+
+    rect(0,0,6,6,green,1)+rect(14,0,6,6,green,1)+rect(7,15,6,6,green,1);
+  const body=panel(420,100)+shift(21,17,icon)+txt(53,33,item.name,17,white,true)+
+    path('M385 33 l11 -11 m-10 0 h10 v10',green,1.7)+
+    lines.map((line,i)=>txt(21,60+i*20,line,14.6,muted)).join('');
+  // Symmetric gutters keep cards centred and separated when a pair wraps.
+  return svg(432,108,item.name,shift(6,4,body));
+}
 const book=path('M2 2 Q2 0 4 0 H15 V17 H4 Q2 17 2 20 Z M2 20 H15 M5 2 V14');
 function motif(id) {
   if(id==='uma') return route(true);

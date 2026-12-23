@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {calendar,summarize} from './data.mjs';
 import {runs} from './charts.mjs';
 import {readFileSync} from 'node:fs';
+const groups=JSON.parse(readFileSync('scripts/forks.json','utf8'));
+const forks=groups.flatMap(g=>g.items);
 
 test('public repositories only, excluding forks and retaining unclassified repos',()=>{
   const repo={owner:{login:'Arnab-apk'},private:false,fork:false,created_at:'2026-08-30T00:00:00Z',language:'Dart'};
@@ -45,7 +47,24 @@ test('contact links and all repositories have visible links and text equivalents
   assert(plain.includes('/releases/latest)') && plain.includes('/Roomi/commit/'));
   assert(md.includes('href="./PROFILE.md"'));
   assert.doesNotMatch(md,/<details>|\]\(https?:|&nbsp;/);
-  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,15);
+  assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,16+groups.length+forks.length);
+});
+test('catalog cards link to distinct public forks with project ideas in the text profile',()=>{
+  const md=readFileSync('README.md','utf8');
+  const plain=readFileSync('PROFILE.md','utf8');
+  const directory=readFileSync('REPOSITORIES.md','utf8').split('## Forks')[1].split(/\r?\n## /)[0];
+  assert(md.includes('href="./PROFILE.md#fork-catalog"') && plain.includes('## Fork catalog'));
+  assert.equal(new Set(forks.map(f=>f.repo.toLowerCase())).size,forks.length);
+  for(const group of groups){
+    assert(md.includes('alt="'+group.title+'"') && plain.includes('### '+group.title));
+    for(const f of group.items){
+      const url='https://github.com/Arnab-apk/'+f.repo;
+      assert(directory.includes(']('+url+')'),f.repo+' missing from the public fork directory');
+      assert.equal(md.split('href="'+url+'"').length,2);
+      assert(md.includes(f.use) && plain.includes('['+f.name+']('+url+')'));
+      assert(plain.includes('](https://github.com/'+f.upstream+')') && plain.includes(f.idea));
+    }
+  }
 });
 test('every logo has a label in both layouts and in the text version',()=>{
   const tools=JSON.parse(readFileSync('scripts/stack.json','utf8'));
@@ -62,7 +81,7 @@ test('every logo has a label in both layouts and in the text version',()=>{
 test('motion opts in and the header has a PNG fallback',()=>{
   const md=readFileSync('README.md','utf8');
   const ids=[...md.matchAll(/no-preference\)" srcset="\.\/assets\/grid\/([^"]+)\.svg"/g)].map(m=>m[1]);
-  assert.equal(new Set(ids).size,20);
+  assert.equal(new Set(ids).size,22);
   for(const id of ids){
     const svg=readFileSync('assets/grid/'+id+'.svg','utf8');
     assert(svg.includes('@media (prefers-reduced-motion: no-preference)') && svg.includes('@keyframes'),id);
