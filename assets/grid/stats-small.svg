@@ -5,7 +5,7 @@
 <rect x="0.5" y="0.5" width="432" height="275" rx="12" fill="#09150e" stroke="#193523"/><g class="line"><rect x="23" y="24" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="31" y="24" width="6" height="6" rx="1" fill="#26a647" stroke="none"/><rect x="39" y="24" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><rect x="23" y="32" width="6" height="6" rx="1" fill="#007538" stroke="none"/><rect x="31" y="32" width="6" height="6" rx="1" fill="#0e492c" stroke="none"/><rect x="39" y="32" width="6" height="6" rx="1" fill="#41d95a" stroke="none"/><text x="56" y="37" fill="#edf7ef" font-size="17" font-weight="700" text-anchor="start">Repositories</text>
 <text x="196.44" y="37" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">created by quarter</text>
 </g>
-<text x="24" y="67" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="start">50 public, excluding forks</text>
+<text x="24" y="67" fill="#a4c6b0" font-size="14" font-weight="400" text-anchor="start">45 public, excluding forks</text>
 <g class="line"><text x="41" y="196" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="middle">0</text>
 </g>
 <text x="41" y="224" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="middle">Q1</text>
@@ -51,11 +51,9 @@
 <g class="drop"><rect x="367" y="192" width="10" height="10" rx="1.6" fill="#0e492c" stroke="none"/><rect x="379" y="192" width="10" height="10" rx="1.6" fill="#0e492c" stroke="none"/><rect x="391" y="192" width="10" height="10" rx="1.6" fill="#0e492c" stroke="none"/></g>
 <g class="drop"><rect x="367" y="180" width="10" height="10" rx="1.6" fill="#0e492c" stroke="none"/><rect x="379" y="180" width="10" height="10" rx="1.6" fill="#0e492c" stroke="none"/><rect x="391" y="180" width="10" height="10" rx="1.6" fill="#0e492c" stroke="none"/></g>
 <g class="drop"><rect x="367" y="168" width="10" height="10" rx="1.6" fill="#007538" stroke="none"/><rect x="379" y="168" width="10" height="10" rx="1.6" fill="#007538" stroke="none"/><rect x="391" y="168" width="10" height="10" rx="1.6" fill="#007538" stroke="none"/></g>
-<g class="drop"><rect x="367" y="156" width="10" height="10" rx="1.6" fill="#007538" stroke="none"/><rect x="379" y="156" width="10" height="10" rx="1.6" fill="#007538" stroke="none"/><rect x="391" y="156" width="10" height="10" rx="1.6" fill="#007538" stroke="none"/></g>
-<g class="drop"><rect x="367" y="144" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/><rect x="379" y="144" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/><rect x="391" y="144" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/></g>
-<g class="drop"><rect x="367" y="132" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/><rect x="379" y="132" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/><rect x="391" y="132" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/></g>
-<g class="drop"><rect x="367" y="120" width="10" height="10" rx="1.6" fill="#41d95a" stroke="none"/><rect x="379" y="120" width="10" height="10" rx="1.6" fill="#41d95a" stroke="none"/><rect x="391" y="120" width="10" height="10" rx="1.6" fill="#41d95a" stroke="none"/></g>
-<g class="line"><text x="384" y="112" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="middle">14</text>
+<g class="drop"><rect x="367" y="156" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/><rect x="379" y="156" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/><rect x="391" y="156" width="10" height="10" rx="1.6" fill="#26a647" stroke="none"/></g>
+<g class="drop"><rect x="367" y="149" width="10" height="5" rx="1.6" fill="#41d95a" stroke="none"/><rect x="379" y="149" width="10" height="5" rx="1.6" fill="#41d95a" stroke="none"/><rect x="391" y="149" width="10" height="5" rx="1.6" fill="#41d95a" stroke="none"/></g>
+<g class="line"><text x="384" y="142" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="middle">9</text>
 </g>
 <text x="384" y="224" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="middle">Q4</text>
 <text x="411" y="260" fill="#a4c6b0" font-size="12" font-weight="400" text-anchor="end">As of 2026-12-23 UTC</text>
@@ -102,10 +100,10 @@
 <g class="tile"><rect x="124" y="113" width="14.5" height="14.5" rx="2.1" fill="#41d95a" stroke="none"/></g>
 <g class="tile"><rect x="141" y="113" width="14.5" height="14.5" rx="2.1" fill="#41d95a" stroke="none"/></g>
 <g class="tile"><rect x="158" y="113" width="14.5" height="14.5" rx="2.1" fill="#41d95a" stroke="none"/></g>
+<g class="tile"><rect x="175" y="113" width="14.5" height="14.5" rx="2.1" fill="#41d95a" stroke="none"/></g>
 <g class="line"><rect x="209" y="69" width="13" height="13" rx="2" fill="#41d95a" stroke="none"/><text x="231" y="80" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">Python</text>
-<text x="410" y="80" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">19</text>
+<text x="410" y="80" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">18</text>
 </g>
-<g class="tile"><rect x="175" y="113" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
 <g class="tile"><rect x="22" y="130" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
 <g class="tile"><rect x="39" y="130" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
 <g class="tile"><rect x="56" y="130" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
@@ -121,12 +119,12 @@
 <g class="tile"><rect x="56" y="147" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
 <g class="tile"><rect x="73" y="147" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
 <g class="tile"><rect x="90" y="147" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="107" y="147" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="124" y="147" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
+<g class="tile"><rect x="141" y="147" width="14.5" height="14.5" rx="2.1" fill="#26a647" stroke="none"/></g>
 <g class="line"><rect x="209" y="101" width="13" height="13" rx="2" fill="#26a647" stroke="none"/><text x="231" y="112" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">Jupyter Notebook</text>
 <text x="410" y="112" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">8</text>
 </g>
-<g class="tile"><rect x="107" y="147" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
-<g class="tile"><rect x="124" y="147" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
-<g class="tile"><rect x="141" y="147" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
 <g class="tile"><rect x="158" y="147" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
 <g class="tile"><rect x="175" y="147" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
 <g class="tile"><rect x="22" y="164" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
@@ -136,8 +134,8 @@
 <g class="tile"><rect x="90" y="164" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
 <g class="tile"><rect x="107" y="164" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
 <g class="tile"><rect x="124" y="164" width="14.5" height="14.5" rx="2.1" fill="#007538" stroke="none"/></g>
-<g class="line"><rect x="209" y="133" width="13" height="13" rx="2" fill="#007538" stroke="none"/><text x="231" y="144" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">TypeScript</text>
-<text x="410" y="144" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">6</text>
+<g class="line"><rect x="209" y="133" width="13" height="13" rx="2" fill="#007538" stroke="none"/><text x="231" y="144" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">C</text>
+<text x="410" y="144" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">4</text>
 </g>
 <g class="tile"><rect x="141" y="164" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
 <g class="tile"><rect x="158" y="164" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
@@ -148,11 +146,11 @@
 <g class="tile"><rect x="73" y="181" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
 <g class="tile"><rect x="90" y="181" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
 <g class="tile"><rect x="107" y="181" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
-<g class="tile"><rect x="124" y="181" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
-<g class="tile"><rect x="141" y="181" width="14.5" height="14.5" rx="2.1" fill="#0e492c" stroke="none"/></g>
-<g class="line"><rect x="209" y="165" width="13" height="13" rx="2" fill="#0e492c" stroke="none"/><text x="231" y="176" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">C</text>
-<text x="410" y="176" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">5</text>
+<g class="line"><rect x="209" y="165" width="13" height="13" rx="2" fill="#0e492c" stroke="none"/><text x="231" y="176" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">TypeScript</text>
+<text x="410" y="176" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">4</text>
 </g>
+<g class="tile"><rect x="124" y="181" width="14.5" height="14.5" rx="2.1" fill="#8eae9d" stroke="none"/></g>
+<g class="tile"><rect x="141" y="181" width="14.5" height="14.5" rx="2.1" fill="#8eae9d" stroke="none"/></g>
 <g class="tile"><rect x="158" y="181" width="14.5" height="14.5" rx="2.1" fill="#8eae9d" stroke="none"/></g>
 <g class="tile"><rect x="175" y="181" width="14.5" height="14.5" rx="2.1" fill="#8eae9d" stroke="none"/></g>
 <g class="tile"><rect x="22" y="198" width="14.5" height="14.5" rx="2.1" fill="#8eae9d" stroke="none"/></g>
@@ -178,7 +176,7 @@
 <g class="line"><rect x="209" y="197" width="13" height="13" rx="2" fill="#8eae9d" stroke="none"/><text x="231" y="208" fill="#edf7ef" font-size="13.7" font-weight="700" text-anchor="start">Other</text>
 <text x="410" y="208" fill="#edf7ef" font-size="15" font-weight="700" text-anchor="end">11</text>
 </g>
-<text x="22" y="256" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">1 tile ≈ 1% of 49 non-forks with a language</text>
+<text x="22" y="256" fill="#a4c6b0" font-size="13" font-weight="400" text-anchor="start">1 tile ≈ 1% of 45 non-forks with a language</text>
 </g>
 </g>
 </svg>

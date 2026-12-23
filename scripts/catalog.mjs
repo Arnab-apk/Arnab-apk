@@ -8,7 +8,7 @@ const featured=JSON.parse(readFileSync(new URL('./projects.json',import.meta.url
 const collections={
   'Selected projects': featured,
   'Apps and websites': ['Awaken_Trainer','Dukaan_Digital','myportfolio','student-record-management-system','Trading-bot'],
-  'Developer tools': ['edith','hackstack','pulseheal','claude_codex_setup','Skippy_harness','Finalboss','Hacktober_Fest'],
+  'Developer tools': ['edith','hackstack','pulseheal','claude_codex_setup','Skippy_harness'],
   'AI and data': ['Ascension','Deepfake_Dec','Gen_AI','Langchain_Streamlit_Name_Generator_App','Python-AI-Projects','Open_CV_-BTA-','Agentic_Development'],
   '3D and AR': ['Ascension_vibrant','Gentech_Thales_Prototype'],
   'Courses and practice': ['100-days-Python-Course','100_Days_Of_ML','5-DayGoogleKaggleWS','AppDev-Flutter','CollegeCoding-C','college_python','DAA','DSA_Aurafarming','DSA_final','Data_Visualization','first-follow-ll1-calculator','Langchain_Basics2Advance','Machine_Learning_Python-R','Numpy_Basics','Pandas_College_Assignment','python_linux'],

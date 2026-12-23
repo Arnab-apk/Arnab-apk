@@ -36,7 +36,7 @@
   <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcset="./assets/grid/stats-motion-small.svg">
   <source media="(max-width: 640px)" srcset="./assets/grid/stats-small.svg">
   <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/stats-motion.svg">
-  <img src="./assets/grid/stats.svg" width="100%" alt="50 public non-fork repositories on 2026-12-23. Primary language counts: Python 19, Jupyter Notebook 8, TypeScript 6, C 5, Dart 2, ShaderLab 2, HTML 2, JavaScript 2, Kotlin 1, Shell 1, Java 1.">
+  <img src="./assets/grid/stats.svg" width="100%" alt="45 public non-fork repositories on 2026-12-23. Primary language counts: Python 18, Jupyter Notebook 8, C 4, TypeScript 4, Dart 2, ShaderLab 2, HTML 2, JavaScript 2, Kotlin 1, Shell 1, Java 1.">
 </picture>
 </p>
 
@@ -45,7 +45,7 @@
   <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcset="./assets/grid/contributions-motion-small.svg">
   <source media="(max-width: 640px)" srcset="./assets/grid/contributions-small.svg">
   <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/contributions-motion.svg">
-  <img src="./assets/grid/contributions.svg" width="100%" alt="2025-12-21 to 2026-12-23 · 571 contributions on 124 days. Longest streak within this calendar: 52 days.">
+  <img src="./assets/grid/contributions.svg" width="100%" alt="2025-12-21 to 2026-12-23 · 558 contributions on 124 days. Longest streak within this calendar: 52 days.">
 </picture>
 </p>
 

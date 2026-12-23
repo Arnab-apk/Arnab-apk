@@ -1,8 +1,8 @@
 # Repository directory
 
-90 public repositories · [Arnab Mandal](https://github.com/Arnab-apk)
+80 public repositories · [Arnab Mandal](https://github.com/Arnab-apk)
 
-[Selected projects (5)](#selected-projects) · [Apps and websites (5)](#apps-and-websites) · [Developer tools (7)](#developer-tools) · [AI and data (7)](#ai-and-data) · [3D and AR (2)](#3d-and-ar) · [Courses and practice (16)](#courses-and-practice) · [Experiments (7)](#experiments) · [Profile (1)](#profile) · [Forks (35)](#forks) · [Empty repositories (5)](#empty-repositories)
+[Selected projects (5)](#selected-projects) · [Apps and websites (5)](#apps-and-websites) · [Developer tools (5)](#developer-tools) · [AI and data (7)](#ai-and-data) · [3D and AR (2)](#3d-and-ar) · [Courses and practice (16)](#courses-and-practice) · [Experiments (4)](#experiments) · [Profile (1)](#profile) · [Forks (35)](#forks)
 
 ## Selected projects
 
@@ -24,9 +24,7 @@
 
 - [claude\_codex\_setup](https://github.com/Arnab-apk/claude_codex_setup) · HTML
 - [edith](https://github.com/Arnab-apk/edith) · Python
-- [Finalboss](https://github.com/Arnab-apk/Finalboss) · TypeScript
 - [hackstack](https://github.com/Arnab-apk/hackstack) · Shell
-- [Hacktober\_Fest](https://github.com/Arnab-apk/Hacktober_Fest) · TypeScript
 - [pulseheal](https://github.com/Arnab-apk/pulseheal) · Python
 - [Skippy\_harness](https://github.com/Arnab-apk/Skippy_harness) · Python
 
@@ -69,9 +67,6 @@
 - [Coffee\_Machine](https://github.com/Arnab-apk/Coffee_Machine) · Python
 - [Console\_games-PYTHON-](https://github.com/Arnab-apk/Console_games-PYTHON-) · Python
 - [hack\_test](https://github.com/Arnab-apk/hack_test) · Python
-- [test](https://github.com/Arnab-apk/test) · Python
-- [test123](https://github.com/Arnab-apk/test123)
-- [test12345](https://github.com/Arnab-apk/test12345) · C
 - [Turtle\_designing](https://github.com/Arnab-apk/Turtle_designing) · Python
 
 ## Profile
@@ -115,13 +110,5 @@
 - [Sportify\_realtime](https://github.com/Arnab-apk/Sportify_realtime) · Jinja
 - [Transformers](https://github.com/Arnab-apk/Transformers) · Python
 - [trip-planner-agent-adk](https://github.com/Arnab-apk/trip-planner-agent-adk) · Python
-
-## Empty repositories
-
-- [EduAR](https://github.com/Arnab-apk/EduAR)
-- [hey\_test](https://github.com/Arnab-apk/hey_test)
-- [JET\_final](https://github.com/Arnab-apk/JET_final)
-- [Model\_Place](https://github.com/Arnab-apk/Model_Place)
-- [Pandas](https://github.com/Arnab-apk/Pandas)
 
 [Back to profile](./PROFILE.md)
