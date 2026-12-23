@@ -68,23 +68,11 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Arnab-apk/Market_Events"><picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/market-events-motion.svg">
-  <img src="./assets/grid/market-events.svg" width="422" alt="Market Events — For my final-year project, I worked on an API and dashboard for point-in-time research on Indian stocks. The project combines source-linked news, market data, multi-agent screening and historical evaluation. Python, FastAPI, Next.js. Open repository.">
-</picture></a><a href="https://github.com/Arnab-apk/shenron"><picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/shenron-motion.svg">
-  <img src="./assets/grid/shenron.svg" width="422" alt="Shenron — I worked on the controls for choosing an AI provider and model inside our shared code editor. React, TypeScript. Open repository.">
-</picture></a>
+<a href="https://github.com/Arnab-apk/Market_Events"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/market-events-motion.svg"><img src="./assets/grid/market-events.svg" width="420" alt="Market Events — For my final-year project, I worked on an API and dashboard for point-in-time research on Indian stocks. The project combines source-linked news, market data, multi-agent screening and historical evaluation. Python, FastAPI, Next.js. Open repository."></picture></a><a href="https://github.com/Arnab-apk/shenron"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/shenron-motion.svg"><img src="./assets/grid/shenron.svg" width="420" alt="Shenron — I worked on the controls for choosing an AI provider and model inside our shared code editor. React, TypeScript. Open repository."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Arnab-apk/Roomi"><picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/roomi-motion.svg">
-  <img src="./assets/grid/roomi.svg" width="422" alt="Roomi — I added Listen Along so guests can play the host’s YouTube track in sync on their own devices. Next.js, TypeScript, Socket.IO. Open repository.">
-</picture></a><a href="https://github.com/Arnab-apk/Model-StudyPlace"><picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/model-studyplace-motion.svg">
-  <img src="./assets/grid/model-studyplace.svg" width="422" alt="Model StudyPlace — I built a 3D viewer and a chat panel for exploring models like a jet engine and a DNA double helix. JavaScript, &lt;model-viewer&gt;, Gemini API. Open repository.">
-</picture></a>
+<a href="https://github.com/Arnab-apk/Roomi"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/roomi-motion.svg"><img src="./assets/grid/roomi.svg" width="420" alt="Roomi — I added Listen Along so guests can play the host’s YouTube track in sync on their own devices. Next.js, TypeScript, Socket.IO. Open repository."></picture></a><a href="https://github.com/Arnab-apk/Model-StudyPlace"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/grid/model-studyplace-motion.svg"><img src="./assets/grid/model-studyplace.svg" width="420" alt="Model StudyPlace — I built a 3D viewer and a chat panel for exploring models like a jet engine and a DNA double helix. JavaScript, &lt;model-viewer&gt;, Gemini API. Open repository."></picture></a>
 </p>
 
 <p align="center">

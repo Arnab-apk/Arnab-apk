@@ -47,11 +47,12 @@ function picture(id,alt,width='100%') {
   }
   if(motion!==null) source(play,motion+'.svg');
   parts.push(`  <img src="./${root}${id}.${ext}" width="${width}" alt="${esc(alt)}">`,'</picture>');
-  return parts.join('\n');
+  // Keep adjacent card links free of whitespace when GitHub formats inline pictures.
+  return mobile ? parts.join('\n') : parts.map(part=>part.trim()).join('');
 }
 const linked = (p,body)=>`<a href="${gh+p.repo}">${body}</a>`;
 const alt = p=>p.name+' — '+p.description+' '+p.stack.join(', ')+'. Open repository.';
-const pair = group => '<p align="center">\n'+group.map(p=>linked(p,picture(p.id,alt(p),'422'))).join('')+'\n</p>';
+const pair = group => '<p align="center">\n'+group.map(p=>linked(p,picture(p.id,alt(p),'420'))).join('')+'\n</p>';
 const {best,active}=runs(d);
 const languages = Object.entries(d.languages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ');
 const statsAlt=d.count+' public non-fork repositories on '+d.asOf+'. Primary language counts: '+languages+'.';
