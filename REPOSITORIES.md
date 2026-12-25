@@ -1,8 +1,8 @@
 # Repository directory
 
-80 public repositories · [Arnab Mandal](https://github.com/Arnab-apk)
+81 public repositories · [Arnab Mandal](https://github.com/Arnab-apk)
 
-[Selected projects (5)](#selected-projects) · [Apps and websites (5)](#apps-and-websites) · [Developer tools (5)](#developer-tools) · [AI and data (7)](#ai-and-data) · [3D and AR (2)](#3d-and-ar) · [Courses and practice (16)](#courses-and-practice) · [Experiments (4)](#experiments) · [Profile (1)](#profile) · [Forks (35)](#forks)
+[Selected projects (5)](#selected-projects) · [Earlier projects (1)](#earlier-projects) · [Apps and websites (5)](#apps-and-websites) · [Developer tools (5)](#developer-tools) · [AI and data (7)](#ai-and-data) · [3D and AR (2)](#3d-and-ar) · [Courses and practice (16)](#courses-and-practice) · [Experiments (4)](#experiments) · [Profile (1)](#profile) · [Forks (35)](#forks)
 
 ## Selected projects
 
@@ -10,6 +10,10 @@
 - [Market\_Events](https://github.com/Arnab-apk/Market_Events) · Python
 - [shenron](https://github.com/Arnab-apk/shenron) · TypeScript
 - [Roomi](https://github.com/Arnab-apk/Roomi) · TypeScript
+- [Daybook-Codex](https://github.com/Arnab-apk/Daybook-Codex) · JavaScript
+
+## Earlier projects
+
 - [Model-StudyPlace](https://github.com/Arnab-apk/Model-StudyPlace) · HTML
 
 ## Apps and websites
@@ -71,7 +75,7 @@
 
 ## Profile
 
-- [Arnab-apk](https://github.com/Arnab-apk/Arnab-apk) · Python
+- [Arnab-apk](https://github.com/Arnab-apk/Arnab-apk) · JavaScript
 
 ## Forks
 
@@ -88,7 +92,7 @@
 - [crewAI](https://github.com/Arnab-apk/crewAI) · Python
 - [Data\_Visualization\_CSE](https://github.com/Arnab-apk/Data_Visualization_CSE) · Jupyter Notebook
 - [daytona\_test](https://github.com/Arnab-apk/daytona_test) · TypeScript
-- [dify](https://github.com/Arnab-apk/dify) · TypeScript
+- [dify](https://github.com/Arnab-apk/dify) · Python
 - [dmls-book](https://github.com/Arnab-apk/dmls-book)
 - [GenAI\_Agents](https://github.com/Arnab-apk/GenAI_Agents) · Jupyter Notebook
 - [generative-ai-for-beginners](https://github.com/Arnab-apk/generative-ai-for-beginners) · Jupyter Notebook

@@ -6,5 +6,15 @@
       "description": "I built a terminal app that races agent skills against plain Claude and forms an AI crew from the winners."
     }
   },
-  "past": []
+  "past": [
+    {
+      "id": "model-studyplace",
+      "name": "Model StudyPlace",
+      "repo": "Model-StudyPlace",
+      "stack": ["JavaScript", "<model-viewer>", "Gemini API"],
+      "color": "#f1e05a",
+      "description": "I built a 3D viewer and a chat panel for exploring models like a jet engine and a DNA double helix.",
+      "left": "2026-12-25"
+    }
+  ]
 }

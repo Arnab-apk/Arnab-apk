@@ -32,11 +32,11 @@ I added [Listen Along](https://github.com/Arnab-apk/Roomi/commit/2654ba8961bbd50
 
 `Next.js` `TypeScript` `Socket.IO`
 
-### [Model StudyPlace](https://github.com/Arnab-apk/Model-StudyPlace)
+### [CrewDraft](https://github.com/Arnab-apk/Daybook-Codex)
 
-I built a 3D viewer and a chat panel for exploring models like a jet engine and a DNA double helix.
+I built a terminal app that races agent skills against plain Claude and forms an AI crew from the winners.
 
-`JavaScript` `<model-viewer>` `Gemini API`
+`JavaScript` `Node.js`
 
 ## Fork catalog
 
