@@ -1,0 +1,10 @@
+{
+  "since": "2026-12-23",
+  "cards": {
+    "Daybook-Codex": {
+      "name": "CrewDraft",
+      "description": "I built a terminal app that races agent skills against plain Claude and forms an AI crew from the winners."
+    }
+  },
+  "past": []
+}

@@ -84,9 +84,10 @@ const statsAlt=d.count+' public non-fork repositories on '+d.asOf+'. Primary lan
 const calendarAlt=d.start+' to '+d.end+' · '+d.total+' contributions on '+active+' days. Longest streak within this calendar: '+best+' days.';
 const details=projects.map(p=>{
   const extra=p.id==='uma'?' · [Latest release]('+release+')':'';
-  const body=p.description.replace('Listen Along','[Listen Along]('+listen+')');
+  const body=p.id!=='roomi'?p.description:p.description.replace('Listen Along','[Listen Along]('+listen+')');
   return '### ['+p.name+']('+gh+p.repo+')'+extra+'\n\n'+body+'\n\n'+p.stack.map(s=>'`'+s+'`').join(' ');
 }).join('\n\n');
+const extras=[['uma','the Uma release'],['roomi','Listen Along commit']].filter(([id])=>projects.some(p=>p.id===id)).map(([,label])=>label);
 const md=[
   '<!-- Edit scripts/projects.json, scripts/forks.json and scripts/build.mjs, then run node scripts/build.mjs -->',
   picture('hero',identity), buttons,
@@ -97,7 +98,7 @@ const md=[
   linked(projects[0],picture('uma',alt(projects[0]))),
   pair(projects.slice(1,3)), pair(projects.slice(3,5)),
   ...catalog,
-  '<a href="./PROFILE.md">'+picture('footer','Text version and project links, including the Uma release and Listen Along commit')+'</a>'
+  '<a href="./PROFILE.md">'+picture('footer','Text version and project links'+(extras.length?', including '+extras.join(' and '):''))+'</a>'
 ].map(block=>block.startsWith('<picture>') || block.startsWith('<a href=') ?
   '<p align="center">\n'+block+'\n</p>' : block).join('\n\n')+'\n';
 const plain=[
@@ -140,7 +141,7 @@ for(const [_,src] of md.matchAll(/(?:src|srcset)="\.\/([^"]+)"/g))
   assert(files.has(src)||src.endsWith('.png'),src);
 for(const svg of files.values()) {
   const markup=svg.replace(/xlink:href="(?:data:image\/png;base64,[A-Za-z0-9+/=]+|#frame|#active)"/g,'');
-  assert(!/<script|foreignObject|href=|NaN|undefined|@import|url\(|\son\w+=/i.test(markup));
+  assert(!/<script|foreignObject|href=|@import|url\(|\son\w+=/i.test(markup) && !/NaN|undefined/.test(markup));
   if(markup.includes('<style>')) assert(markup.includes('prefers-reduced-motion: no-preference'));
 }
 files.set(snapshot,JSON.stringify(d,null,2)+'\n');

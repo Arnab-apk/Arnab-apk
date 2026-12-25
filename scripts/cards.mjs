@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {svg,rect,txt,path,repeat,shift,heading,greens,green,white,muted,panel,border} from './draw.mjs';
 import {motion,timing,cue} from './sequence.mjs';
 
@@ -6,7 +7,7 @@ export const bio=[
   ['uma','Plan a walk through Kolkata with friends.'],
   ['roomi','Listen to the same song miles apart.']
 ];
-function wrap(s,n) {
+export function wrap(s,n) {
   const lines=[''];
   for(const word of s.split(' ')){
     if(lines.at(-1).length+word.length+1>n) lines.push(word);
@@ -86,7 +87,13 @@ export function forkCard(item) {
   return svg(432,108,item.name,shift(6,4,body));
 }
 const book=path('M2 2 Q2 0 4 0 H15 V17 H4 Q2 17 2 20 Z M2 20 H15 M5 2 V14');
-function motif(id) {
+// A mirrored 5x5 pattern from the repo name, for cards without a hand-drawn one.
+function pattern(repo) {
+  const bytes=createHash('sha256').update(repo).digest();
+  const half=[...bytes.subarray(0,15)].map((v,i)=>[v,i]).sort(([a],[b])=>b-a).slice(0,8).map(([,i])=>i);
+  return repeat(5,y=>repeat(5,x=>half.includes(y*3+Math.min(x,4-x))?'1':'0')+' ').trim().split(' ');
+}
+function motif({id,repo}) {
   if(id==='uma') return route(true);
   if(id==='roomi') {
     const bars=[3,4,5,2,4];
@@ -101,7 +108,8 @@ function motif(id) {
     shenron:['00000','01010','10001','01010','00000'],
     'model-studyplace':['01110','11011','10101','11011','01110']
   };
-  return repeat(25,i=>rect(i%5*7,Math.floor(i/5)*7,5.6,5.6,greens[icons[id][Math.floor(i/5)][i%5]==='1'?2+((i*7)%3):0],1));
+  const rows=icons[id]||pattern(repo);
+  return repeat(25,i=>rect(i%5*7,Math.floor(i/5)*7,5.6,5.6,greens[rows[Math.floor(i/5)][i%5]==='1'?2+((i*7)%3):0],1));
 }
 function route(compact=false) {
   // Abstract route between three waypoints, not map data.
@@ -120,14 +128,17 @@ function route(compact=false) {
   });
   return compact?'<g transform="scale(.7)">'+b+'</g>':b;
 }
+// Height belongs to the place, so a new project lines up with its neighbour.
+const tall=index=>index===0?244:index<3?224:171;
+export const room=index=>Math.floor((tall(index)-114)/21)+1;
 export function card(p,wide=false,index=0) {
   const w=wide?880:420;
   const lines=wrap(p.description,wide?70:41);
-  const h=wide?189:p.id==='uma'?244:['shenron','market-events'].includes(p.id)?224:171;
+  const h=wide?189:tall(index);
   if(70+21*(lines.length-1)>h-44) throw Error('Card overflow: '+p.name);
   const start=180+index*330;
   let b=panel(w,h)+timing+cue('line',start,shift(21,20,book)+txt(49,36,p.name,20,white,true));
-  b+=cue('tile',start+170,wide?shift(670,35,route()):shift(365,14,motif(p.id)));
+  b+=cue('tile',start+170,wide?shift(670,35,route()):shift(365,14,motif(p)));
   lines.forEach((line,i)=>{b+=cue('copy',start+260+i*55,txt(22,70+i*21,line,wide?15:14.6));});
   b+=cue('line',start+630,rect(22,h-32,10,10,p.color)+txt(41,h-22,p.stack.join(' · '),13.6,muted));
   b+=path('M'+(wide?625:384)+' '+(h-22)+' l10 -10 m-9 0 h9 v9',green,1.7);

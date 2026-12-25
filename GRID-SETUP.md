@@ -58,6 +58,7 @@ GitHub displays the root README of the public [Arnab-apk/Arnab-apk](https://gith
 | `scripts/hero.mjs`, `scripts/letters.mjs` | Optional header renderer and shared pixel alphabet |
 | `scripts/motion.mjs`, `scripts/stack.json` | SVG animation and local logo paths |
 | `scripts/grid.test.mjs` | Offline tests for filtering, calendar validation, streaks and link coverage |
+| `scripts/showcase.mjs`, `scripts/showcase.json`, `.github/workflows/showcase.yml` | Automatic project cards, their settings and the daily run |
 | `.github/workflows/refresh-grid.yml` | Optional weekly refresh and manual dispatch |
 | `GRID-SETUP.md` | This guide |
 
@@ -73,6 +74,32 @@ node scripts/build.mjs --check
 ```
 
 Do not commit `node_modules`. If the identity changes, update the pixel glyphs in `scripts/letters.mjs`, the image text in `scripts/hero.mjs` and its text equivalents in `scripts/build.mjs`.
+
+## Automatic project cards
+
+`.github/workflows/showcase.yml` runs every day at 02:37 UTC (08:07 IST). When one of your new repositories looks finished, it takes the place of the smaller card that was updated longest ago. The same code draws every card, so the style stays the same. Uma keeps the wide card. One card changes per run at most, and nothing is published if a test fails.
+
+A new repository is shown when it is public, not a fork and made on or after the `since` date in `scripts/showcase.json`, and it has all of these:
+
+- a README of 1,500 characters or more
+- 5 or more code files
+- 5 or more commits by you
+- no `.env` file in the repo
+- an About line, or a first README paragraph, that fits the card
+
+It also needs 3 of these 8 signs: a full README (5,000 characters), a picture or demo in the README, tests, automatic checks, a licence, a release, a live link in the About box, 25 commits. Course, practice and test repositories are left out.
+
+| To | Do this |
+| --- | --- |
+| Show a project now, old ones included | **Actions → Show new projects → Run workflow**, then type its repository name |
+| Choose which card leaves | Type that repository in the second box of the same form |
+| Undo a swap | Run the same form with the old project's name. Its card comes back word for word |
+| Never remove a card | Add `"keep": true` to it in `scripts/projects.json` |
+| Never show a repository | Add the topic `no-showcase` to it |
+| Write the card text yourself | Add the repository under `cards` in `scripts/showcase.json` with `name`, `description`, `stack` or `color` |
+| See why a project was not chosen | Open the latest run. Its summary lists what each new repository is missing |
+
+Projects that leave are saved under `past` in `scripts/showcase.json` and listed under **Earlier projects** in `REPOSITORIES.md`. They don't return by themselves. `node scripts/showcase.mjs --dry` prints the next decision and changes nothing.
 
 ## Fork catalog
 

@@ -1,0 +1,68 @@
+name: Show new projects
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Repository to show now (leave empty to let it choose)
+        required: false
+      replace:
+        description: Repository to take off (leave empty for the oldest)
+        required: false
+  push:
+    branches: [arnab]
+    paths: [scripts/showcase.json, scripts/showcase.mjs, .github/workflows/showcase.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-grid
+  cancel-in-progress: false
+
+jobs:
+  showcase:
+    if: github.repository == 'Arnab-apk/Arnab-apk' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the profile before touching it
+        run: |
+          node --test scripts/*.test.mjs
+          node scripts/build.mjs --check
+      - name: Look for a finished project
+        id: pick
+        run: node scripts/showcase.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SHOW_REPO: ${{ inputs.repo }}
+          HIDE_REPO: ${{ inputs.replace }}
+      - name: Draw the new card and check everything again
+        if: steps.pick.outputs.headline
+        run: |
+          node scripts/build.mjs
+          node --test scripts/*.test.mjs
+          node scripts/build.mjs --check
+      - name: Update the repository directory
+        if: steps.pick.outputs.headline
+        continue-on-error: true
+        run: node scripts/catalog.mjs --public
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish
+        if: steps.pick.outputs.headline
+        env:
+          HEADLINE: ${{ steps.pick.outputs.headline }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md PROFILE.md REPOSITORIES.md scripts/projects.json scripts/showcase.json assets/grid
+          git commit -m "$HEADLINE"
+          git pull --rebase
+          git push

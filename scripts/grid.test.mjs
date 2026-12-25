@@ -44,7 +44,8 @@ test('contact links and all repositories have visible links and text equivalents
     const url=plain.split('['+label+'](')[1].split(')')[0];
     assert(md.includes('href="'+url+'"') && md.includes('alt="'+label+'"'));
   }
-  assert(plain.includes('/releases/latest)') && plain.includes('/Roomi/commit/'));
+  assert.equal(plain.includes('/releases/latest)'),projects.some(p=>p.id==='uma'));
+  assert.equal(plain.includes('/Roomi/commit/'),projects.some(p=>p.id==='roomi'));
   assert(md.includes('href="./PROFILE.md"'));
   assert.doesNotMatch(md,/<details>|\]\(https?:|&nbsp;/);
   assert.equal((md.match(/<img [^>]*alt="[^"]+"/g)||[]).length,16+groups.length+forks.length);

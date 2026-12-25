@@ -5,8 +5,10 @@ import {pathToFileURL} from 'node:url';
 
 const owner='Arnab-apk';
 const featured=JSON.parse(readFileSync(new URL('./projects.json',import.meta.url),'utf8')).map(p=>p.repo);
+const {past}=JSON.parse(readFileSync(new URL('./showcase.json',import.meta.url),'utf8'));
 const collections={
   'Selected projects': featured,
+  'Earlier projects': past.map(p=>p.repo),
   'Apps and websites': ['Awaken_Trainer','Dukaan_Digital','myportfolio','student-record-management-system','Trading-bot'],
   'Developer tools': ['edith','hackstack','pulseheal','claude_codex_setup','Skippy_harness'],
   'AI and data': ['Ascension','Deepfake_Dec','Gen_AI','Langchain_Streamlit_Name_Generator_App','Python-AI-Projects','Open_CV_-BTA-','Agentic_Development'],
