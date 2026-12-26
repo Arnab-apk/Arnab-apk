@@ -10,7 +10,7 @@
 - [Market\_Events](https://github.com/Arnab-apk/Market_Events) · Python
 - [shenron](https://github.com/Arnab-apk/shenron) · TypeScript
 - [Roomi](https://github.com/Arnab-apk/Roomi) · TypeScript
-- [Daybook-Codex](https://github.com/Arnab-apk/Daybook-Codex) · JavaScript
+- [crewdraft](https://github.com/Arnab-apk/crewdraft) · JavaScript
 
 ## Earlier projects
 

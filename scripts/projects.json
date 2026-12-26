@@ -32,11 +32,11 @@
     "description": "I added Listen Along so guests can play the host’s YouTube track in sync on their own devices."
   },
   {
-    "id": "daybook-codex",
+    "id": "crewdraft",
     "name": "CrewDraft",
-    "repo": "Daybook-Codex",
+    "repo": "crewdraft",
     "stack": ["JavaScript", "Node.js"],
     "color": "#f1e05a",
-    "description": "I built a terminal app that races agent skills against plain Claude and forms an AI crew from the winners."
+    "description": "Test coding skills before you trust them, then run a crew of Claude Code and Codex agents in one terminal."
   }
 ]

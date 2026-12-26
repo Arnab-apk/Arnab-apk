@@ -32,9 +32,9 @@ I added [Listen Along](https://github.com/Arnab-apk/Roomi/commit/2654ba8961bbd50
 
 `Next.js` `TypeScript` `Socket.IO`
 
-### [CrewDraft](https://github.com/Arnab-apk/Daybook-Codex)
+### [CrewDraft](https://github.com/Arnab-apk/crewdraft)
 
-I built a terminal app that races agent skills against plain Claude and forms an AI crew from the winners.
+Test coding skills before you trust them, then run a crew of Claude Code and Codex agents in one terminal.
 
 `JavaScript` `Node.js`
 
