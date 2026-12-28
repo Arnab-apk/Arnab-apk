@@ -150,9 +150,9 @@ Test training data, evaluate a model and monitor it after deployment.
 
 ## GitHub activity
 
-45 public non-fork repositories on 2026-12-23. Primary language counts: Python 18, Jupyter Notebook 8, C 4, TypeScript 4, Dart 2, ShaderLab 2, HTML 2, JavaScript 2, Kotlin 1, Shell 1, Java 1.
+46 public non-fork repositories on 2026-12-28. Primary language counts: Python 17, Jupyter Notebook 8, JavaScript 4, C 4, TypeScript 4, Dart 2, ShaderLab 2, HTML 2, Kotlin 1, Shell 1, Java 1.
 
-2025-12-21 to 2026-12-23 · 558 contributions on 124 days. Longest streak within this calendar: 52 days.
+2025-12-28 to 2026-12-28 · 600 contributions on 120 days. Longest streak within this calendar: 45 days.
 
 [Repository directory](./REPOSITORIES.md) · [GitHub contributions](https://github.com/Arnab-apk#year-list-container)
 
